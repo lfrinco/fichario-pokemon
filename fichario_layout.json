@@ -1,0 +1,1435 @@
+{
+ "iniciais": [
+  [
+   {
+    "fam": "Bulbasaur",
+    "nome": "Bulbasaur"
+   },
+   {
+    "fam": "Bulbasaur",
+    "nome": "Ivysaur"
+   },
+   {
+    "fam": "Bulbasaur",
+    "nome": "Venusaur"
+   },
+   {
+    "fam": "Charmander",
+    "nome": "Charmander"
+   },
+   {
+    "fam": "Charmander",
+    "nome": "Charmeleon"
+   },
+   {
+    "fam": "Charmander",
+    "nome": "Mega Charizard ex"
+   },
+   {
+    "fam": "Squirtle",
+    "nome": "Squirtle"
+   },
+   {
+    "fam": "Squirtle",
+    "nome": "Wartortle"
+   },
+   {
+    "fam": "Squirtle",
+    "nome": "Blastoise"
+   }
+  ],
+  [
+   {
+    "fam": "Pikachu",
+    "nome": "Pikachu"
+   },
+   {
+    "fam": "Pikachu",
+    "nome": "Raichu"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "fam": "Chikorita",
+    "nome": "Chikorita"
+   },
+   {
+    "fam": "Chikorita",
+    "nome": "Bayleef"
+   },
+   {
+    "fam": "Chikorita",
+    "nome": "Meganium"
+   },
+   {
+    "fam": "Cyndaquil",
+    "nome": "Cyndaquil"
+   },
+   {
+    "fam": "Cyndaquil",
+    "nome": "Quilava"
+   },
+   {
+    "fam": "Cyndaquil",
+    "nome": "Typhlosion"
+   },
+   {
+    "fam": "Totodile",
+    "nome": "Totodile"
+   },
+   {
+    "fam": "Totodile",
+    "nome": "Croconaw"
+   },
+   {
+    "fam": "Totodile",
+    "nome": "Mega Feraligatr ex"
+   }
+  ],
+  [
+   {
+    "fam": "Treecko",
+    "nome": "Treecko"
+   },
+   {
+    "fam": "Treecko",
+    "nome": "Grovyle"
+   },
+   {
+    "fam": "Treecko",
+    "nome": "Sceptile"
+   },
+   {
+    "fam": "Torchic",
+    "nome": "Torchic"
+   },
+   {
+    "fam": "Torchic",
+    "nome": "Combusken"
+   },
+   {
+    "fam": "Torchic",
+    "nome": "Blaziken"
+   },
+   {
+    "fam": "Mudkip",
+    "nome": "Mudkip"
+   },
+   {
+    "fam": "Mudkip",
+    "nome": "Marshtomp"
+   },
+   {
+    "fam": "Mudkip",
+    "nome": "Swampert"
+   }
+  ],
+  [
+   {
+    "fam": "Turtwig",
+    "nome": "Turtwig"
+   },
+   {
+    "fam": "Turtwig",
+    "nome": "Grotle"
+   },
+   {
+    "fam": "Turtwig",
+    "nome": "Torterra"
+   },
+   {
+    "fam": "Chimchar",
+    "nome": "Chimchar"
+   },
+   {
+    "fam": "Chimchar",
+    "nome": "Monferno"
+   },
+   {
+    "fam": "Chimchar",
+    "nome": "Infernape"
+   },
+   {
+    "fam": "Piplup",
+    "nome": "Piplup"
+   },
+   {
+    "fam": "Piplup",
+    "nome": "Prinplup"
+   },
+   {
+    "fam": "Piplup",
+    "nome": "Empoleon"
+   }
+  ],
+  [
+   {
+    "fam": "Snivy",
+    "nome": "Snivy"
+   },
+   {
+    "fam": "Snivy",
+    "nome": "Servine"
+   },
+   {
+    "fam": "Snivy",
+    "nome": "Serperior"
+   },
+   {
+    "fam": "Tepig",
+    "nome": "Tepig"
+   },
+   {
+    "fam": "Tepig",
+    "nome": "Pignite"
+   },
+   {
+    "fam": "Tepig",
+    "nome": "Emboar"
+   },
+   {
+    "fam": "Oshawott",
+    "nome": "Oshawott"
+   },
+   {
+    "fam": "Oshawott",
+    "nome": "Dewott"
+   },
+   {
+    "fam": "Oshawott",
+    "nome": "Samurott"
+   }
+  ],
+  [
+   {
+    "fam": "Chespin",
+    "nome": "Chespin"
+   },
+   {
+    "fam": "Chespin",
+    "nome": "Quilladin"
+   },
+   {
+    "fam": "Chespin",
+    "nome": "Chesnaught"
+   },
+   {
+    "fam": "Fennekin",
+    "nome": "Fennekin"
+   },
+   {
+    "fam": "Fennekin",
+    "nome": "Braixen"
+   },
+   {
+    "fam": "Fennekin",
+    "nome": "Delphox"
+   },
+   {
+    "fam": "Froakie",
+    "nome": "Froakie"
+   },
+   {
+    "fam": "Froakie",
+    "nome": "Frogadier"
+   },
+   {
+    "fam": "Froakie",
+    "nome": "Mega Greninja ex"
+   }
+  ],
+  [
+   {
+    "fam": "Rowlet",
+    "nome": "Rowlet"
+   },
+   {
+    "fam": "Rowlet",
+    "nome": "Dartrix"
+   },
+   {
+    "fam": "Rowlet",
+    "nome": "Decidueye"
+   },
+   {
+    "fam": "Litten",
+    "nome": "Litten"
+   },
+   {
+    "fam": "Litten",
+    "nome": "Torracat"
+   },
+   {
+    "fam": "Litten",
+    "nome": "Incineroar"
+   },
+   {
+    "fam": "Popplio",
+    "nome": "Popplio"
+   },
+   {
+    "fam": "Popplio",
+    "nome": "Brionne"
+   },
+   {
+    "fam": "Popplio",
+    "nome": "Primarina"
+   }
+  ],
+  [
+   {
+    "fam": "Grookey",
+    "nome": "Grookey"
+   },
+   {
+    "fam": "Grookey",
+    "nome": "Thwackey"
+   },
+   {
+    "fam": "Grookey",
+    "nome": "Rillaboom"
+   },
+   {
+    "fam": "Scorbunny",
+    "nome": "Scorbunny"
+   },
+   {
+    "fam": "Scorbunny",
+    "nome": "Raboot"
+   },
+   {
+    "fam": "Scorbunny",
+    "nome": "Cinderace"
+   },
+   {
+    "fam": "Sobble",
+    "nome": "Sobble"
+   },
+   {
+    "fam": "Sobble",
+    "nome": "Drizzile"
+   },
+   {
+    "fam": "Sobble",
+    "nome": "Inteleon"
+   }
+  ],
+  [
+   {
+    "fam": "Sprigatito",
+    "nome": "Sprigatito"
+   },
+   {
+    "fam": "Sprigatito",
+    "nome": "Floragato"
+   },
+   {
+    "fam": "Sprigatito",
+    "nome": "Meowscarada"
+   },
+   {
+    "fam": "Fuecoco",
+    "nome": "Fuecoco"
+   },
+   {
+    "fam": "Fuecoco",
+    "nome": "Crocalor"
+   },
+   {
+    "fam": "Fuecoco",
+    "nome": "Skeledirge"
+   },
+   {
+    "fam": "Quaxly",
+    "nome": "Quaxly"
+   },
+   {
+    "fam": "Quaxly",
+    "nome": "Quaxwell"
+   },
+   {
+    "fam": "Quaxly",
+    "nome": "Quaquaval"
+   }
+  ]
+ ],
+ "lendarios": [
+  [
+   {
+    "fam": "Moltres",
+    "nome": "Moltres"
+   },
+   null,
+   null,
+   {
+    "fam": "Raikou",
+    "nome": "Raikou"
+   },
+   null,
+   null,
+   {
+    "fam": "Ho-Oh",
+    "nome": "Ho-Oh"
+   },
+   null,
+   null
+  ],
+  [
+   {
+    "fam": "Deoxys",
+    "nome": "Deoxys (forma 1)"
+   },
+   {
+    "fam": "Deoxys",
+    "nome": "Deoxys (forma 2)"
+   },
+   {
+    "fam": "Deoxys",
+    "nome": "Deoxys (forma 3)"
+   },
+   {
+    "fam": "Deoxys",
+    "nome": "Deoxys (forma 4)"
+   },
+   null,
+   null,
+   {
+    "fam": "Cobalion",
+    "nome": "Cobalion ex"
+   },
+   null,
+   null
+  ],
+  [
+   {
+    "fam": "Reshiram",
+    "nome": "N's Reshiram"
+   },
+   null,
+   null,
+   {
+    "fam": "Keldeo",
+    "nome": "Keldeo"
+   },
+   null,
+   null,
+   {
+    "fam": "Xerneas",
+    "nome": "Xerneas"
+   },
+   null,
+   null
+  ],
+  [
+   {
+    "fam": "Eternatus",
+    "nome": "Eternatus"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ ],
+ "secoes": {
+  "charmander": "🔥 Coleção Charmander",
+  "decidir": "🔥⚡ Charmander & Pikachu",
+  "iniciais": "★ Iniciais & Ícones",
+  "lendarios": "⭐ Lendários",
+  "master": "🎯 Master Set — Caos Ascendente"
+ },
+ "familias": [
+  {
+   "nome": "Baltoy",
+   "tipo": "Psíquico",
+   "esperados": [
+    "Baltoy",
+    "Claydol"
+   ]
+  },
+  {
+   "nome": "Beldum",
+   "tipo": "Metal",
+   "esperados": [
+    "Beldum",
+    "Metang",
+    "Metagross"
+   ]
+  },
+  {
+   "nome": "Bergmite",
+   "tipo": "Água",
+   "esperados": [
+    "Bergmite",
+    "Avalugg"
+   ]
+  },
+  {
+   "nome": "Bronzor",
+   "tipo": "Metal",
+   "esperados": [
+    "Bronzor",
+    "Bronzong"
+   ]
+  },
+  {
+   "nome": "Bulbasaur",
+   "tipo": "Grama",
+   "esperados": [
+    "Bulbasaur",
+    "Ivysaur",
+    "Venusaur"
+   ]
+  },
+  {
+   "nome": "Buneary",
+   "tipo": "Incolor",
+   "esperados": [
+    "Buneary",
+    "Lopunny"
+   ]
+  },
+  {
+   "nome": "Carnivine",
+   "tipo": "Grama",
+   "esperados": [
+    "Carnivine"
+   ]
+  },
+  {
+   "nome": "Charmander",
+   "tipo": "Fogo",
+   "esperados": [
+    "Charmander",
+    "Charmeleon",
+    "Mega Charizard ex"
+   ]
+  },
+  {
+   "nome": "Chespin",
+   "tipo": "Grama",
+   "esperados": [
+    "Chespin",
+    "Quilladin",
+    "Chesnaught"
+   ]
+  },
+  {
+   "nome": "Chikorita",
+   "tipo": "Grama",
+   "esperados": [
+    "Chikorita",
+    "Bayleef",
+    "Meganium"
+   ]
+  },
+  {
+   "nome": "Chimchar",
+   "tipo": "Fogo",
+   "esperados": [
+    "Chimchar",
+    "Monferno",
+    "Infernape"
+   ]
+  },
+  {
+   "nome": "Clauncher",
+   "tipo": "Água",
+   "esperados": [
+    "Clauncher",
+    "Clawitzer"
+   ]
+  },
+  {
+   "nome": "Clefairy",
+   "tipo": "Psíquico",
+   "esperados": [
+    "Clefairy",
+    "Clefable"
+   ]
+  },
+  {
+   "nome": "Cobalion",
+   "tipo": "Metal",
+   "esperados": [
+    "Cobalion ex"
+   ]
+  },
+  {
+   "nome": "Cramorant",
+   "tipo": "Incolor",
+   "esperados": [
+    "Hop's Cramorant"
+   ]
+  },
+  {
+   "nome": "Cufant",
+   "tipo": "Metal",
+   "esperados": [
+    "Cufant",
+    "Copperajah"
+   ]
+  },
+  {
+   "nome": "Cyndaquil",
+   "tipo": "Fogo",
+   "esperados": [
+    "Cyndaquil",
+    "Quilava",
+    "Typhlosion"
+   ]
+  },
+  {
+   "nome": "Delibird",
+   "tipo": "Água",
+   "esperados": [
+    "Delibird"
+   ]
+  },
+  {
+   "nome": "Deoxys",
+   "tipo": "Psíquico",
+   "esperados": [
+    "Deoxys (forma 1)",
+    "Deoxys (forma 2)",
+    "Deoxys (forma 3)",
+    "Deoxys (forma 4)"
+   ]
+  },
+  {
+   "nome": "Dratini",
+   "tipo": "Dragão",
+   "esperados": [
+    "Dratini",
+    "Dragonair",
+    "Mega Dragonite ex"
+   ]
+  },
+  {
+   "nome": "Dreepy",
+   "tipo": "Psíquico",
+   "esperados": [
+    "Dreepy",
+    "Drakloak",
+    "Dragapult ex"
+   ]
+  },
+  {
+   "nome": "Dunsparce",
+   "tipo": "Incolor",
+   "esperados": [
+    "Dunsparce",
+    "Dudunsparce"
+   ]
+  },
+  {
+   "nome": "Emma",
+   "tipo": null,
+   "esperados": []
+  },
+  {
+   "nome": "Emolga",
+   "tipo": "Elétrico",
+   "esperados": [
+    "Emolga"
+   ]
+  },
+  {
+   "nome": "Erika's Oddish",
+   "tipo": "Grama",
+   "esperados": [
+    "Erika's Oddish",
+    "Erika's Gloom",
+    "Erika's Vileplume ex"
+   ]
+  },
+  {
+   "nome": "Espurr",
+   "tipo": "Psíquico",
+   "esperados": [
+    "Espurr",
+    "Meowstic"
+   ]
+  },
+  {
+   "nome": "Eternatus",
+   "tipo": "Sombrio",
+   "esperados": [
+    "Eternatus"
+   ]
+  },
+  {
+   "nome": "Ethan's Slugma",
+   "tipo": "Fogo",
+   "esperados": [
+    "Ethan's Slugma",
+    "Ethan's Magcargo"
+   ]
+  },
+  {
+   "nome": "Exeggcute",
+   "tipo": "Grama",
+   "esperados": [
+    "Team Rocket's Exeggcute",
+    "Team Rocket's Exeggutor"
+   ]
+  },
+  {
+   "nome": "Fennekin",
+   "tipo": "Fogo",
+   "esperados": [
+    "Fennekin",
+    "Braixen",
+    "Delphox"
+   ]
+  },
+  {
+   "nome": "Ferroseed",
+   "tipo": "Metal",
+   "esperados": [
+    "Ferroseed",
+    "Ferrothorn"
+   ]
+  },
+  {
+   "nome": "Floette",
+   "tipo": "Psíquico",
+   "esperados": [
+    "Floette",
+    "Mega Floette ex"
+   ]
+  },
+  {
+   "nome": "Froakie",
+   "tipo": "Água",
+   "esperados": [
+    "Froakie",
+    "Frogadier",
+    "Mega Greninja ex"
+   ]
+  },
+  {
+   "nome": "Fuecoco",
+   "tipo": "Fogo",
+   "esperados": [
+    "Fuecoco",
+    "Crocalor",
+    "Skeledirge"
+   ]
+  },
+  {
+   "nome": "Galarian Zigzagoon",
+   "tipo": "Incolor",
+   "esperados": [
+    "Galarian Zigzagoon",
+    "Galarian Linoone",
+    "Obstagoon"
+   ]
+  },
+  {
+   "nome": "Gastly",
+   "tipo": "Psíquico",
+   "esperados": [
+    "Gastly",
+    "Haunter",
+    "Mega Gengar ex"
+   ]
+  },
+  {
+   "nome": "Goomy",
+   "tipo": "Grama",
+   "esperados": [
+    "Goomy",
+    "Sliggoo",
+    "Goodra"
+   ]
+  },
+  {
+   "nome": "Grookey",
+   "tipo": "Grama",
+   "esperados": [
+    "Grookey",
+    "Thwackey",
+    "Rillaboom"
+   ]
+  },
+  {
+   "nome": "Grubbin",
+   "tipo": "Grama",
+   "esperados": [
+    "Grubbin",
+    "Charjabug",
+    "Vikavolt"
+   ]
+  },
+  {
+   "nome": "Ho-Oh",
+   "tipo": "Fogo",
+   "esperados": [
+    "Ho-Oh"
+   ]
+  },
+  {
+   "nome": "Impidimp",
+   "tipo": "Sombrio",
+   "esperados": [
+    "Impidimp",
+    "Morgrem",
+    "Grimmsnarl"
+   ]
+  },
+  {
+   "nome": "Kangaskhan",
+   "tipo": "Incolor",
+   "esperados": []
+  },
+  {
+   "nome": "Kecleon",
+   "tipo": "Incolor",
+   "esperados": [
+    "Kecleon"
+   ]
+  },
+  {
+   "nome": "Keldeo",
+   "tipo": "Água",
+   "esperados": [
+    "Keldeo"
+   ]
+  },
+  {
+   "nome": "Litleo",
+   "tipo": "Fogo",
+   "esperados": [
+    "Litleo",
+    "Mega Pyroar ex"
+   ]
+  },
+  {
+   "nome": "Litten",
+   "tipo": "Fogo",
+   "esperados": [
+    "Litten",
+    "Torracat",
+    "Incineroar"
+   ]
+  },
+  {
+   "nome": "Lokix",
+   "tipo": "Grama",
+   "esperados": [
+    "Nymble",
+    "Lokix"
+   ]
+  },
+  {
+   "nome": "Lotad",
+   "tipo": "Grama",
+   "esperados": [
+    "Lotad",
+    "Lombre",
+    "Ludicolo"
+   ]
+  },
+  {
+   "nome": "Lunatone",
+   "tipo": "Psíquico",
+   "esperados": [
+    "Lunatone"
+   ]
+  },
+  {
+   "nome": "Makuhita",
+   "tipo": "Lutador",
+   "esperados": [
+    "Makuhita",
+    "Hariyama"
+   ]
+  },
+  {
+   "nome": "Mareep",
+   "tipo": "Elétrico",
+   "esperados": [
+    "Mareep",
+    "Flaaffy",
+    "Ampharos"
+   ]
+  },
+  {
+   "nome": "Mawile",
+   "tipo": "Sombrio",
+   "esperados": [
+    "Mawile"
+   ]
+  },
+  {
+   "nome": "Meditite",
+   "tipo": "Lutador",
+   "esperados": [
+    "Meditite",
+    "Medicham"
+   ]
+  },
+  {
+   "nome": "Minccino",
+   "tipo": "Incolor",
+   "esperados": [
+    "Minccino",
+    "Cinccino ex"
+   ]
+  },
+  {
+   "nome": "Moltres",
+   "tipo": "Fogo",
+   "esperados": [
+    "Moltres"
+   ]
+  },
+  {
+   "nome": "Mudkip",
+   "tipo": "Água",
+   "esperados": [
+    "Mudkip",
+    "Marshtomp",
+    "Swampert"
+   ]
+  },
+  {
+   "nome": "Murkrow",
+   "tipo": "Sombrio",
+   "esperados": [
+    "Team Rocket's Murkrow",
+    "Team Rocket's Honchkrow"
+   ]
+  },
+  {
+   "nome": "N's Darumaka",
+   "tipo": "Fogo",
+   "esperados": [
+    "N's Darumaka",
+    "N's Darmanitan"
+   ]
+  },
+  {
+   "nome": "Nincada",
+   "tipo": "Grama",
+   "esperados": [
+    "Nincada",
+    "Ninjask"
+   ]
+  },
+  {
+   "nome": "Noibat",
+   "tipo": "Incolor",
+   "esperados": [
+    "Noibat",
+    "Noivern"
+   ]
+  },
+  {
+   "nome": "Numel",
+   "tipo": "Fogo",
+   "esperados": [
+    "Numel",
+    "Camerupt"
+   ]
+  },
+  {
+   "nome": "Oddish",
+   "tipo": "Grama",
+   "esperados": [
+    "Oddish",
+    "Gloom",
+    "Vileplume"
+   ]
+  },
+  {
+   "nome": "Onix",
+   "tipo": "Lutador",
+   "esperados": [
+    "Onix",
+    "Steelix"
+   ]
+  },
+  {
+   "nome": "Oshawott",
+   "tipo": "Água",
+   "esperados": [
+    "Oshawott",
+    "Dewott",
+    "Samurott"
+   ]
+  },
+  {
+   "nome": "Pachirisu",
+   "tipo": "Elétrico",
+   "esperados": [
+    "Pachirisu"
+   ]
+  },
+  {
+   "nome": "Paras",
+   "tipo": "Grama",
+   "esperados": [
+    "Paras",
+    "Parasect"
+   ]
+  },
+  {
+   "nome": "Pawmi",
+   "tipo": "Elétrico",
+   "esperados": [
+    "Pawmi",
+    "Pawmo",
+    "Pawmot"
+   ]
+  },
+  {
+   "nome": "Phanpy",
+   "tipo": "Lutador",
+   "esperados": [
+    "Phanpy",
+    "Donphan"
+   ]
+  },
+  {
+   "nome": "Phantump",
+   "tipo": "Grama",
+   "esperados": [
+    "Phantump",
+    "Trevenant"
+   ]
+  },
+  {
+   "nome": "Pikachu",
+   "tipo": "Elétrico",
+   "esperados": [
+    "Pikachu",
+    "Raichu"
+   ]
+  },
+  {
+   "nome": "Piplup",
+   "tipo": "Água",
+   "esperados": [
+    "Piplup",
+    "Prinplup",
+    "Empoleon"
+   ]
+  },
+  {
+   "nome": "Poochyena",
+   "tipo": "Sombrio",
+   "esperados": [
+    "Poochyena",
+    "Mightyena"
+   ]
+  },
+  {
+   "nome": "Popplio",
+   "tipo": "Água",
+   "esperados": [
+    "Popplio",
+    "Brionne",
+    "Primarina"
+   ]
+  },
+  {
+   "nome": "Psyduck",
+   "tipo": "Água",
+   "esperados": [
+    "Psyduck",
+    "Golduck"
+   ]
+  },
+  {
+   "nome": "Pumpkaboo",
+   "tipo": "Grama",
+   "esperados": [
+    "Pumpkaboo",
+    "Gourgeist ex"
+   ]
+  },
+  {
+   "nome": "Quaxly",
+   "tipo": "Água",
+   "esperados": [
+    "Quaxly",
+    "Quaxwell",
+    "Quaquaval"
+   ]
+  },
+  {
+   "nome": "Qwilfish",
+   "tipo": "Água",
+   "esperados": [
+    "Qwilfish"
+   ]
+  },
+  {
+   "nome": "Raikou",
+   "tipo": "Elétrico",
+   "esperados": [
+    "Raikou"
+   ]
+  },
+  {
+   "nome": "Ralts",
+   "tipo": "Psíquico",
+   "esperados": [
+    "Ralts",
+    "Kirlia",
+    "Mega Gallade ex"
+   ]
+  },
+  {
+   "nome": "Remoraid",
+   "tipo": "Água",
+   "esperados": [
+    "Remoraid",
+    "Octillery"
+   ]
+  },
+  {
+   "nome": "Reshiram",
+   "tipo": "Dragão",
+   "esperados": [
+    "N's Reshiram"
+   ]
+  },
+  {
+   "nome": "Rolycoly",
+   "tipo": "Fogo",
+   "esperados": [
+    "Rolycoly",
+    "Carkol",
+    "Coalossal"
+   ]
+  },
+  {
+   "nome": "Rowlet",
+   "tipo": "Grama",
+   "esperados": [
+    "Rowlet",
+    "Dartrix",
+    "Decidueye"
+   ]
+  },
+  {
+   "nome": "Salandit",
+   "tipo": "Fogo",
+   "esperados": [
+    "Salandit",
+    "Salazzle"
+   ]
+  },
+  {
+   "nome": "Sandile",
+   "tipo": "Sombrio",
+   "esperados": [
+    "Sandile",
+    "Krokorok",
+    "Krookodile ex"
+   ]
+  },
+  {
+   "nome": "Scorbunny",
+   "tipo": "Fogo",
+   "esperados": [
+    "Scorbunny",
+    "Raboot",
+    "Cinderace"
+   ]
+  },
+  {
+   "nome": "Seedot",
+   "tipo": "Grama",
+   "esperados": [
+    "Seedot",
+    "Nuzleaf",
+    "Shiftry"
+   ]
+  },
+  {
+   "nome": "Seel",
+   "tipo": "Água",
+   "esperados": [
+    "Seel",
+    "Dewgong"
+   ]
+  },
+  {
+   "nome": "Shedinja",
+   "tipo": "Grama",
+   "esperados": [
+    "Shedinja"
+   ]
+  },
+  {
+   "nome": "Shuppet",
+   "tipo": "Psíquico",
+   "esperados": [
+    "Shuppet",
+    "Banette"
+   ]
+  },
+  {
+   "nome": "Sigilyph",
+   "tipo": "Psíquico",
+   "esperados": [
+    "N's Sigilyph"
+   ]
+  },
+  {
+   "nome": "Silicobra",
+   "tipo": "Lutador",
+   "esperados": [
+    "Hop's Silicobra",
+    "Hop's Sandaconda"
+   ]
+  },
+  {
+   "nome": "Skrelp",
+   "tipo": "Água",
+   "esperados": [
+    "Skrelp",
+    "Mega Dragalge ex"
+   ]
+  },
+  {
+   "nome": "Sneasel",
+   "tipo": "Sombrio",
+   "esperados": [
+    "Sneasel",
+    "Weavile"
+   ]
+  },
+  {
+   "nome": "Snivy",
+   "tipo": "Grama",
+   "esperados": [
+    "Snivy",
+    "Servine",
+    "Serperior"
+   ]
+  },
+  {
+   "nome": "Sobble",
+   "tipo": "Água",
+   "esperados": [
+    "Sobble",
+    "Drizzile",
+    "Inteleon"
+   ]
+  },
+  {
+   "nome": "Spiritomb",
+   "tipo": "Psíquico",
+   "esperados": [
+    "Spiritomb"
+   ]
+  },
+  {
+   "nome": "Sprigatito",
+   "tipo": "Grama",
+   "esperados": [
+    "Sprigatito",
+    "Floragato",
+    "Meowscarada"
+   ]
+  },
+  {
+   "nome": "Squirtle",
+   "tipo": "Água",
+   "esperados": [
+    "Squirtle",
+    "Wartortle",
+    "Blastoise"
+   ]
+  },
+  {
+   "nome": "Stonjourner",
+   "tipo": "Lutador",
+   "esperados": [
+    "Stonjourner"
+   ]
+  },
+  {
+   "nome": "Stunky",
+   "tipo": "Sombrio",
+   "esperados": [
+    "Stunky",
+    "Skuntank"
+   ]
+  },
+  {
+   "nome": "Sudowoodo",
+   "tipo": "Lutador",
+   "esperados": [
+    "Sudowoodo"
+   ]
+  },
+  {
+   "nome": "Swinub",
+   "tipo": "Lutador",
+   "esperados": [
+    "Swinub"
+   ]
+  },
+  {
+   "nome": "Tauros",
+   "tipo": "Incolor",
+   "esperados": [
+    "Tauros"
+   ]
+  },
+  {
+   "nome": "Tepig",
+   "tipo": "Fogo",
+   "esperados": [
+    "Tepig",
+    "Pignite",
+    "Emboar"
+   ]
+  },
+  {
+   "nome": "Torchic",
+   "tipo": "Fogo",
+   "esperados": [
+    "Torchic",
+    "Combusken",
+    "Blaziken"
+   ]
+  },
+  {
+   "nome": "Totodile",
+   "tipo": "Água",
+   "esperados": [
+    "Totodile",
+    "Croconaw",
+    "Mega Feraligatr ex"
+   ]
+  },
+  {
+   "nome": "Toxel",
+   "tipo": "Elétrico",
+   "esperados": [
+    "Toxel",
+    "Toxtricity"
+   ]
+  },
+  {
+   "nome": "Treecko",
+   "tipo": "Grama",
+   "esperados": [
+    "Treecko",
+    "Grovyle",
+    "Sceptile"
+   ]
+  },
+  {
+   "nome": "Trubbish",
+   "tipo": "Sombrio",
+   "esperados": [
+    "Trubbish",
+    "Garbodor"
+   ]
+  },
+  {
+   "nome": "Turtwig",
+   "tipo": "Grama",
+   "esperados": [
+    "Turtwig",
+    "Grotle",
+    "Torterra"
+   ]
+  },
+  {
+   "nome": "Vulpix",
+   "tipo": "Incolor",
+   "esperados": [
+    "Vulpix",
+    "Ninetales"
+   ]
+  },
+  {
+   "nome": "Watchog",
+   "tipo": "Incolor",
+   "esperados": [
+    "Patrat",
+    "Watchog"
+   ]
+  },
+  {
+   "nome": "Weedle",
+   "tipo": "Grama",
+   "esperados": [
+    "Weedle",
+    "Kakuna",
+    "Beedrill ex"
+   ]
+  },
+  {
+   "nome": "Wimpod",
+   "tipo": "Água",
+   "esperados": [
+    "Wimpod",
+    "Golisopod"
+   ]
+  },
+  {
+   "nome": "Wurmple",
+   "tipo": "Grama",
+   "esperados": [
+    "Wurmple",
+    "Silcoon",
+    "Beautifly",
+    "Cascoon",
+    "Dustox"
+   ]
+  },
+  {
+   "nome": "Xerneas",
+   "tipo": "Psíquico",
+   "esperados": [
+    "Xerneas"
+   ]
+  },
+  {
+   "nome": "Yamper",
+   "tipo": "Elétrico",
+   "esperados": [
+    "Yamper",
+    "Boltund"
+   ]
+  },
+  {
+   "nome": "Zigzagoon",
+   "tipo": "Incolor",
+   "esperados": [
+    "Zigzagoon",
+    "Linoone"
+   ]
+  },
+  {
+   "nome": "Zubat",
+   "tipo": "Sombrio",
+   "esperados": [
+    "Zubat",
+    "Golbat",
+    "Crobat"
+   ]
+  }
+ ]
+}

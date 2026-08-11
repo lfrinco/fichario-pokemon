@@ -1,0 +1,6 @@
+Fichario_Catalogacao_backup*.xlsx
+Fichario_Catalogacao_ANTIGA*.xlsx
+sincronizados/
+fichario_atualizacoes*.json
+*.log
+.DS_Store

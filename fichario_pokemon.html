@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14181F">
+<link rel="icon" href="data:,">
+<title>Fichário Pokémon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14181F; --card:#1B222D; --card2:#232C39; --line:#2B3542;
+  --text:#EDF1F7; --muted:#8E9BAE; --gold:#E9C46A;
+  --fogo:#F07158; --agua:#5B9EF0; --grama:#66BC77; --eletrico:#EFC94C;
+  --psiquico:#C687DE; --lutador:#C98F5F; --sombrio:#9C90BE; --metal:#9CAEC0;
+  --incolor:#C4CBD6; --dragao:#CFAE57; --lendario:#B79CE4; --master:#7FC9BC; --trein:#7FB78F; --outros:#9AA4B2;
+  --radius:14px;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'Inter',system-ui,sans-serif; font-size:15px; line-height:1.45;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:calc(74px + env(safe-area-inset-bottom));
+}
+[hidden]{display:none !important}
+body.noscroll{overflow:hidden}
+.wrap{max-width:720px; margin:0 auto; padding:0 14px}
+header{padding:22px 0 6px}
+header h1{
+  font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:28px;
+  letter-spacing:-.5px; line-height:1.1;
+}
+header h1 .holo{
+  background:linear-gradient(100deg,#E9C46A 10%,#f2e2b3 35%,#E9C46A 55%,#c9a24a 80%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+header .sub{color:var(--muted); font-size:13px; margin-top:4px}
+main{padding-top:12px}
+.view{display:none}
+.view.active{display:block}
+h2.section{
+  font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:17px;
+  margin:18px 0 10px;
+}
+/* ---------- chips de filtro ---------- */
+.chips{display:flex; gap:8px; overflow-x:auto; padding:4px 0 10px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto; border:1px solid var(--line); background:var(--card);
+  color:var(--muted); border-radius:999px; padding:11px 16px; font-size:13px;
+  min-height:44px; font-family:inherit;
+  font-weight:600; cursor:pointer; white-space:nowrap; transition:.15s;
+}
+.chip.on{color:#14181F; background:var(--chipc,var(--gold)); border-color:transparent}
+.chip .dot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; background:var(--chipc,var(--muted)); vertical-align:1px}
+.chip.on .dot{background:#14181f55}
+/* ---------- página do fichário ---------- */
+.pagina{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  margin-bottom:14px; overflow:hidden;
+}
+.pagina .head{
+  display:flex; align-items:center; gap:10px; padding:10px 14px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg, color-mix(in srgb, var(--tc) 16%, var(--card)) 0%, var(--card) 85%);
+}
+.pagina .num{
+  font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:15px;
+  background:var(--tc); color:#14181F; border-radius:8px; padding:2px 9px;
+}
+.pagina .sec{font-weight:700; font-size:14px}
+.pagina .meta{margin-left:auto; color:var(--muted); font-size:12px}
+.grade{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:12px}
+.slot{
+  aspect-ratio:63/88; border-radius:9px; padding:7px 7px 6px;
+  display:flex; flex-direction:column; position:relative;
+  background:color-mix(in srgb, var(--tc) 9%, var(--card2));
+  border:1px solid color-mix(in srgb, var(--tc) 30%, var(--line));
+  overflow:hidden;
+}
+.slot .nome{
+  font-weight:600; font-size:11.5px; line-height:1.25; margin-top:auto; margin-bottom:auto;
+  display:-webkit-box; -webkit-line-clamp:3; line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+  text-align:center;
+}
+.slot .tag{
+  position:absolute; top:5px; right:5px; font-size:10px; font-weight:700;
+  background:#00000045; color:var(--gold); padding:1px 5px; border-radius:5px;
+  letter-spacing:.3px;
+}
+.slot .est{
+  position:absolute; bottom:4px; left:0; right:0; text-align:center;
+  font-size:9.5px; color:var(--muted); letter-spacing:.2px;
+}
+.slot.vazio, .slot.falta{
+  background:transparent; border:1.5px dashed color-mix(in srgb, var(--tc) 35%, var(--line));
+  align-items:center; justify-content:center; text-align:center;
+}
+.slot.vazio .nome{color:var(--muted); font-size:10px; font-weight:500}
+.slot.falta .nome{color:var(--muted); font-size:10.5px; font-weight:500; -webkit-line-clamp:4; line-clamp:4}
+.slot.falta .nome b{color:var(--text); font-weight:600}
+.slot.falta .q{position:absolute; top:4px; right:8px; color:color-mix(in srgb, var(--tc) 85%, white); font-weight:800; font-family:'Bricolage Grotesque',sans-serif; font-size:14px}
+.reservapg{
+  margin:12px; padding:26px 14px; border:1.5px dashed color-mix(in srgb, var(--tc) 40%, var(--line));
+  border-radius:10px; text-align:center; color:var(--muted); font-size:13px;
+}
+.reservapg b{color:var(--text)}
+/* ---------- busca ---------- */
+.searchbox{
+  display:flex; align-items:center; gap:10px;
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:0 14px; margin-bottom:14px;
+}
+.searchbox input{
+  flex:1; background:none; border:none; outline:none; color:var(--text);
+  font-size:16px; font-family:inherit; padding:12px 0; min-height:44px;
+}
+.searchbox input::placeholder{color:var(--muted)}
+.result{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:12px 14px; margin-bottom:10px; display:flex; align-items:center; gap:12px;
+  cursor:pointer;
+}
+.result .info{flex:1; min-width:0}
+.result .rnome{font-weight:700; font-size:15px}
+.result .rdet{color:var(--muted); font-size:12.5px; margin-top:2px}
+.badge{
+  flex:0 0 auto; font-family:'Bricolage Grotesque',sans-serif; font-weight:700;
+  font-size:12px; padding:5px 10px; border-radius:8px; text-align:center;
+  background:color-mix(in srgb, var(--bc,var(--gold)) 20%, var(--card2));
+  color:var(--bc,var(--gold)); border:1px solid color-mix(in srgb, var(--bc,var(--gold)) 40%, transparent);
+  line-height:1.2;
+}
+.hint{color:var(--muted); font-size:13.5px; text-align:center; padding:26px 20px}
+/* ---------- famílias ---------- */
+.fam{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:13px 14px; margin-bottom:11px;
+}
+.fam .top{display:flex; align-items:center; gap:9px; margin-bottom:9px}
+.fam .fdot{width:10px; height:10px; border-radius:50%; background:var(--tc); flex:0 0 auto}
+.fam .fnome{font-weight:700; font-size:15.5px}
+.fam .fmeta{margin-left:auto; color:var(--muted); font-size:12px; text-align:right}
+.membros{display:flex; flex-wrap:wrap; gap:6px}
+.membro{
+  font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px;
+  background:color-mix(in srgb, var(--tc) 18%, var(--card2));
+  border:1px solid color-mix(in srgb, var(--tc) 35%, transparent);
+}
+.membro.falta{
+  background:transparent; border:1.5px dashed var(--line); color:var(--muted); font-weight:500;
+}
+.fam .rodape{color:var(--muted); font-size:12px; margin-top:9px; display:flex; gap:12px; flex-wrap:wrap}
+.fam .rodape .ok{color:#7fd394; font-weight:600}
+.fam .rodape .top-ind{color:var(--gold)}
+/* ---------- stats ---------- */
+.cards4{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px}
+.stat{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:14px;
+}
+.stat .big{
+  font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:30px;
+  line-height:1;
+}
+.stat .lab{color:var(--muted); font-size:12px; margin-top:5px}
+.barrow{display:flex; align-items:center; gap:10px; margin-bottom:9px}
+.barrow .blab{flex:0 0 84px; font-size:13px; font-weight:600}
+.barrow .btrack{flex:1; height:12px; background:var(--card2); border-radius:99px; overflow:hidden}
+.barrow .bfill{height:100%; border-radius:99px; background:var(--tc)}
+.barrow .bval{flex:0 0 46px; text-align:right; font-size:12.5px; color:var(--muted); font-variant-numeric:tabular-nums}
+.panel{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px; margin-bottom:12px}
+/* ---------- tab bar ---------- */
+nav{
+  position:fixed; left:0; right:0; bottom:0; z-index:50;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+nav .inner{max-width:720px; margin:0 auto; display:flex}
+nav button{
+  flex:1; background:none; border:none; color:var(--muted); cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding:10px 0 8px; font-family:inherit; font-size:10.5px; font-weight:600;
+}
+nav button.on{color:var(--gold)}
+nav svg{width:22px; height:22px}
+.slot.falta{cursor:pointer}
+.slot.falta.ok{border-color:#5fbf7a}
+.slot.falta.ok .q{color:#7fd394}
+.slot.falta.ok .nome, .slot.falta.ok .nome b{color:#7fd394}
+.field{margin-bottom:11px}
+.field label{display:block; font-size:12px; color:var(--muted); font-weight:600; margin-bottom:4px}
+.field input, .field select, .field textarea{width:100%; background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:12px; min-height:44px; color:var(--text); font-size:16px; font-family:inherit; -webkit-appearance:none; appearance:none}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.btn{width:100%; background:var(--gold); color:#14181F; font-weight:700; border:none; border-radius:12px; padding:13px; font-size:15px; font-family:inherit; cursor:pointer; margin-top:4px}
+.btn.sec{background:var(--card2); color:var(--text); border:1px solid var(--line); margin-top:10px}
+.pend{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:11px 13px; margin-bottom:9px; display:flex; gap:10px; align-items:center}
+.pend .pinfo{flex:1; min-width:0}
+.pend .pnome{font-weight:700; font-size:14px}
+.pend .pdet{color:var(--muted); font-size:12px; margin-top:2px}
+.pend .del{margin-left:auto; background:none; border:none; color:#e08585; font-size:19px; cursor:pointer; flex:0 0 auto; width:44px; height:44px; margin-right:-10px; display:flex; align-items:center; justify-content:center}
+nav button{position:relative}
+nav .badge-n{position:absolute; top:5px; right:calc(50% - 22px); background:var(--gold); color:#14181f; font-size:9px; font-weight:800; border-radius:99px; padding:1px 5px; min-width:14px}
+/* ---------- progresso no topo ---------- */
+.prog{margin-top:12px; display:flex; flex-direction:column; gap:7px}
+.prow{display:flex; align-items:center; gap:9px}
+.prow .plab{flex:0 0 92px; font-size:11.5px; font-weight:600; color:var(--muted); white-space:nowrap}
+.prow.master .plab{color:var(--master)}
+.prow .ptrack{flex:1; height:8px; background:var(--card2); border-radius:99px; overflow:hidden; display:flex}
+.prow .ptrack i{display:block; height:100%; background:var(--gold)}
+.prow.master .ptrack i{background:var(--master)}
+.prow .ptrack i.extra{background:#5fbf7a}
+.prow .pval{flex:0 0 auto; font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums}
+.prow .pval b{color:#7fd394; font-weight:700}
+/* ---------- barra do pager ---------- */
+.pagerbar{display:flex; gap:8px; align-items:stretch; margin:2px 0 10px}
+.pbtn{
+  width:44px; min-height:44px; flex:0 0 auto; border-radius:12px; background:var(--card);
+  border:1px solid var(--line); color:var(--text); cursor:pointer; font-family:inherit;
+  display:flex; align-items:center; justify-content:center;
+}
+.pbtn svg{width:20px; height:20px}
+.pbtn:disabled{opacity:.35; cursor:default}
+.pcur{
+  flex:1; min-width:0; min-height:44px; border-radius:12px; background:var(--card);
+  border:1px solid var(--line); color:var(--text); cursor:pointer; font-family:inherit;
+  display:flex; align-items:center; gap:8px; padding:0 10px; font-size:13px; font-weight:700;
+}
+.pcur .pn{
+  flex:0 0 auto; background:var(--tc,var(--gold)); color:#14181F; border-radius:7px; padding:2px 7px;
+  font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:12.5px;
+}
+.pcur .ps{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:left}
+.pcur .pidx{flex:0 0 auto; color:var(--muted); font-weight:500; font-size:11.5px; font-variant-numeric:tabular-nums}
+/* ---------- carrossel de páginas ---------- */
+#lista-paginas{
+  display:flex; gap:12px; align-items:flex-start;
+  overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
+}
+#lista-paginas::-webkit-scrollbar{display:none}
+#lista-paginas .pagina{flex:0 0 100%; scroll-snap-align:start; scroll-snap-stop:always; margin-bottom:8px}
+/* ---------- sheet: seletor rápido de página ---------- */
+.sheetwrap{position:fixed; inset:0; z-index:90; background:#000A}
+.sheet{
+  position:absolute; left:0; right:0; bottom:0; max-height:78vh; overflow-y:auto;
+  background:var(--card); border:1px solid var(--line); border-bottom:none;
+  border-radius:18px 18px 0 0; padding:12px 14px calc(16px + env(safe-area-inset-bottom));
+  max-width:720px; margin:0 auto;
+}
+.sheethead{display:flex; align-items:center; margin-bottom:10px}
+.sheethead h3{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:16px; flex:1}
+.sclose{
+  width:44px; height:44px; margin-right:-8px; background:none; border:none; color:var(--muted);
+  font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:inherit;
+}
+.ssec{margin-bottom:14px}
+.ssechead{display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; margin-bottom:7px}
+.ssechead .sdot{width:9px; height:9px; border-radius:50%; background:var(--tc); flex:0 0 auto}
+.ssechead .snome{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.ssechead .sprog{color:var(--muted); font-weight:500; font-size:12px; font-variant-numeric:tabular-nums}
+.spags{display:grid; grid-template-columns:repeat(auto-fill,minmax(62px,1fr)); gap:6px}
+.spag{
+  min-height:48px; border-radius:10px; font-family:inherit; font-weight:700; font-size:12.5px;
+  background:color-mix(in srgb, var(--tc) 12%, var(--card2));
+  border:1px solid color-mix(in srgb, var(--tc) 30%, var(--line));
+  color:var(--text); cursor:pointer; padding:4px 2px;
+}
+.spag small{display:block; font-weight:500; color:var(--muted); font-size:10px; margin-top:1px}
+.spag.cur{outline:2px solid var(--tc); outline-offset:-1px}
+/* ---------- conferir: organização + validação ---------- */
+.vc-progrow{display:flex; align-items:center; gap:9px; margin:2px 0 4px}
+.vc-ptrack{flex:1; height:8px; background:var(--card2); border-radius:99px; overflow:hidden; display:flex}
+.vc-ptrack i{display:block; height:100%; width:0; background:#5fbf7a}
+.vc-pnum{font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums}
+.vc-zerar{min-height:44px; padding:0 10px; background:none; border:none; color:var(--muted); font-family:inherit; font-size:12px; font-weight:600; cursor:pointer}
+.vc-zerar.arm{color:#e08585}
+.vc-dica{text-align:left; padding:10px 4px 14px}
+.vc-dica b{color:var(--text)}
+.vgrp{margin-bottom:16px}
+.vgrp-head{
+  display:flex; align-items:center; gap:8px; margin-bottom:8px;
+  font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:14.5px;
+}
+.vgrp-head .gdot{width:9px; height:9px; border-radius:50%; background:var(--tc,var(--gold)); flex:0 0 auto}
+.vgrp-head .gtit{flex:1; min-width:0}
+.vgrp-head .gqtd{color:var(--muted); font-weight:500; font-size:12px; font-variant-numeric:tabular-nums}
+.vrow{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:9px 11px; margin-bottom:7px; display:flex; align-items:center; gap:9px;
+}
+.vrow .vnum{
+  flex:0 0 auto; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:12px;
+  background:color-mix(in srgb, var(--tc,var(--gold)) 20%, var(--card2));
+  color:var(--text); border-radius:7px; padding:2px 7px; min-width:34px; text-align:center;
+}
+.vrow .vinfo{flex:1; min-width:0}
+.vrow .vnome{font-weight:700; font-size:13.5px}
+.vrow .vdet{color:var(--muted); font-size:11.5px; margin-top:1px}
+.vrow .vbtns{display:none; gap:6px; flex:0 0 auto}
+.view-val .vrow .vbtns{display:flex}
+.vrow .vb{
+  width:44px; height:44px; border-radius:10px; background:var(--card2); border:1px solid var(--line);
+  color:var(--muted); font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  font-family:inherit;
+}
+.vrow.ok{border-color:#5fbf7a}
+.vrow.ok .vb.bok{background:#5fbf7a; border-color:#5fbf7a; color:#14181F}
+.vrow.erro{border-color:#e08585}
+.vrow.erro .vb.berro{background:#e08585; border-color:#e08585; color:#14181F}
+.vrow.erro .vdet .verro-txt{color:#e08585; font-weight:600}
+.vrow.meta-falta{opacity:.55}
+.vrow.meta-falta .vbtns{display:none}
+.vform{
+  background:var(--card); border:1px solid #e0858577; border-radius:12px;
+  padding:11px; margin:-2px 0 8px;
+}
+.vform .row2{margin-bottom:9px}
+.vform .vf-acao{display:flex; gap:8px}
+.vform .vf-acao button{
+  flex:1; min-height:44px; border-radius:10px; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer;
+  background:var(--card2); border:1px solid var(--line); color:var(--text);
+}
+.vform .vf-acao .salvar{background:#e08585; border:none; color:#14181F}
+/* ---------- conferir: checklist das coleções ---------- */
+.ck-head{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:12px 14px; margin-bottom:10px;
+}
+.ck-head .ck-tit{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:16px}
+.ck-head .ck-sub{color:var(--muted); font-size:12px; margin-top:3px}
+.ck-head .ptrack{margin-top:9px; height:8px; background:var(--card2); border-radius:99px; overflow:hidden; display:flex}
+.ck-head .ptrack i{display:block; height:100%; background:#5fbf7a}
+.ck-head .ptrack i.plan{background:var(--gold)}
+.crow{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:8px 10px; margin-bottom:6px; display:flex; align-items:center; gap:8px;
+}
+.crow.tem{border-color:#5fbf7a}
+.crow .vnum{
+  flex:0 0 auto; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:11.5px;
+  background:color-mix(in srgb, var(--tc,var(--gold)) 20%, var(--card2));
+  color:var(--text); border-radius:7px; padding:2px 6px; min-width:32px; text-align:center;
+}
+.crow .vnum small{display:block; font-weight:600; font-size:8.5px; color:var(--muted)}
+.crow .vinfo{flex:1; min-width:0}
+.crow .vnome{font-weight:700; font-size:13px; line-height:1.2}
+.crow .vdet{color:var(--muted); font-size:11px; margin-top:1px}
+.crow .vdet .naplan{color:#7fd394; font-weight:600}
+.crow.secreta .vnum{background:color-mix(in srgb, var(--gold) 30%, var(--card2))}
+.cfins{display:flex; gap:5px; flex:0 0 auto}
+.cf{
+  min-width:42px; min-height:44px; border-radius:9px; background:var(--card2);
+  border:1px solid var(--line); color:var(--muted); font-family:inherit; font-weight:800;
+  font-size:11px; cursor:pointer; padding:0 4px;
+}
+.cf.on{background:var(--goldfill); border-color:transparent; color:#14181F}
+.cf.on.rf{background:#7FC9BC}
+.cf.on.nn{background:#9CAEC0}
+.crow{cursor:pointer}
+.crow .temtxt{color:#7fd394; font-weight:600}
+.crow .semtxt{color:var(--muted)}
+.cimg{
+  width:44px; height:61px; border-radius:5px; object-fit:cover; flex:0 0 auto;
+  background:var(--card2); border:1px solid var(--line);
+}
+.cimg.off{visibility:hidden}
+.cimg.ph{
+  display:flex; align-items:center; justify-content:center; color:var(--muted);
+  font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:11px;
+}
+.cnum{color:var(--muted); font-weight:600; font-size:11px}
+.ck-tit{display:flex; align-items:center; gap:9px}
+.ck-tit .glogo{height:24px; width:auto}
+.ck-cod{color:var(--muted); font-weight:500; font-size:12px}
+#vc-sinc h2.section:first-child{margin-top:4px}
+/* ---------- catalogado: galeria por coleção ---------- */
+.galgrp{margin-bottom:22px}
+.galhead{display:flex; align-items:center; gap:9px; margin-bottom:9px}
+.galhead .glogo{height:26px; width:auto; flex:0 0 auto}
+.galhead .gtit{
+  font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:15px;
+  flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.galhead .galqtd{flex:0 0 auto; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+.gal{display:grid; grid-template-columns:repeat(3,1fr); gap:9px 8px}
+.gcard{margin:0; display:flex; flex-direction:column; gap:4px; position:relative}
+.gcard img{
+  width:100%; aspect-ratio:63/88; object-fit:cover; border-radius:8px;
+  background:var(--card2); border:1px solid var(--line); display:block;
+}
+.gcard .gfall{display:none}
+.gcard.semimg img{visibility:hidden}
+.gcard.semimg .gfall{
+  display:flex; position:absolute; inset:0 0 22px; align-items:center; justify-content:center;
+  text-align:center; padding:8px; font-size:11.5px; font-weight:600;
+  background:var(--card2); border:1px solid var(--line); border-radius:8px;
+}
+.gcard figcaption{font-size:10.5px; color:var(--muted); text-align:center; line-height:1.3}
+.gcard figcaption b{color:var(--text)}
+.gcard.txt{
+  aspect-ratio:63/100; background:var(--card); border:1.5px dashed var(--line); border-radius:8px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:8px; gap:4px;
+}
+.gcard.txt .gnome{font-size:11.5px; font-weight:600; line-height:1.25}
+.gcard.txt .gtxt{font-size:10px; color:var(--muted)}
+/* painel de edição com − / + */
+.ckpanel{
+  background:var(--card); border:1px solid color-mix(in srgb, var(--gold) 40%, var(--line));
+  border-radius:12px; padding:12px; margin:-2px 0 8px;
+}
+.ckstep{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+.ckstep .stl{flex:1; min-width:0; font-size:13.5px; font-weight:600}
+.ckstep .st{
+  width:56px; height:48px; border-radius:10px; background:var(--card2); border:1px solid var(--line);
+  color:var(--text); font-size:22px; font-weight:700; cursor:pointer; font-family:inherit; line-height:1;
+}
+.ckstep .stq{
+  width:30px; text-align:center; font-family:'Bricolage Grotesque',sans-serif;
+  font-size:18px; font-weight:800; font-variant-numeric:tabular-nums;
+}
+.ckref{color:var(--muted); font-size:11.5px; margin:8px 0 10px}
+.ckfechar{
+  width:100%; min-height:44px; border-radius:10px; background:var(--card2); border:1px solid var(--line);
+  color:var(--text); font-family:inherit; font-weight:700; font-size:13.5px; cursor:pointer;
+}
+.ckremover{
+  width:100%; min-height:44px; border-radius:10px; background:none; border:1px solid #e0858566;
+  color:#e08585; font-family:inherit; font-weight:600; font-size:12.5px; cursor:pointer; margin-bottom:8px;
+}
+.ckpanel .vf-acao{display:flex; gap:8px; margin-top:4px}
+.ckpanel .vf-acao button{
+  flex:1; min-height:48px; border-radius:10px; font-family:inherit; font-weight:700; font-size:14px;
+  cursor:pointer; background:var(--card2); border:1px solid var(--line); color:var(--text);
+}
+.ckpanel .vf-acao .ckconfirmar{background:var(--goldfill); border:none; color:#14181F}
+/* ---------- autocomplete do cadastro ---------- */
+.sug{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.sug:empty{display:none}
+.sug button{
+  min-height:44px; padding:8px 14px; border-radius:999px; font-family:inherit; font-size:12.5px;
+  font-weight:600; background:var(--card2); border:1px solid var(--line); color:var(--text); cursor:pointer;
+}
+@media(prefers-reduced-motion:no-preference){
+  .view.active{animation:fade .18s ease}
+  @keyframes fade{from{opacity:0; transform:translateY(4px)}to{opacity:1; transform:none}}
+  .sheet{animation:slideup .24s cubic-bezier(.2,.8,.25,1)}
+  @keyframes slideup{from{transform:translateY(28px); opacity:.5}to{transform:none; opacity:1}}
+  .prow .ptrack i{transition:width .45s ease}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Fichário <span class="holo">Pokémon</span></h1>
+    <div class="sub" id="subheader"></div>
+    <div class="prog" id="progresso"></div>
+  </header>
+  <main>
+    <!-- FICHÁRIO -->
+    <section class="view active" id="v-fichario">
+      <div class="chips" id="chips-tipo"></div>
+      <div class="pagerbar">
+        <button class="pbtn" id="pg-prev" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+        <button class="pcur" id="pg-cur" aria-label="Escolher página do fichário">
+          <span class="pn" id="pg-num">P.1</span><span class="ps" id="pg-sec"></span><span class="pidx" id="pg-idx"></span>
+        </button>
+        <button class="pbtn" id="pg-next" aria-label="Próxima página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+      </div>
+      <div id="lista-paginas"></div>
+    </section>
+    <!-- BUSCAR -->
+    <section class="view" id="v-buscar">
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="color:var(--muted)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Nome da carta, treinador ou energia…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar carta">
+      </div>
+      <div id="resultados"><div class="hint">Digite pra descobrir em qual página do fichário a carta mora — ou se ela está no toploader.</div></div>
+    </section>
+    <!-- FAMÍLIAS -->
+    <section class="view" id="v-familias">
+      <div class="chips" id="chips-fam">
+        <button class="chip on" data-f="todas">Todas</button>
+        <button class="chip" data-f="completas">Completas</button>
+        <button class="chip" data-f="incompletas">Incompletas</button>
+      </div>
+      <div id="lista-familias"></div>
+    </section>
+    <!-- STATS -->
+    <section class="view" id="v-stats">
+      <div class="cards4" id="stats-cards"></div>
+      <h2 class="section">Cartas por tipo</h2>
+      <div class="panel" id="stats-tipos"></div>
+      <h2 class="section">Quase lá — falta só 1 carta</h2>
+      <div class="panel" id="stats-quase"></div>
+      <h2 class="section">Acabamentos</h2>
+      <div class="panel" id="stats-acab"></div>
+    </section>
+    <!-- CONFERIR (organização + validação) -->
+    <section class="view" id="v-conferir">
+      <div class="chips" id="vc-modo">
+        <button class="chip on" data-m="cat">📖 Catalogado</button>
+        <button class="chip" data-m="col">🃏 Coleções</button>
+        <button class="chip" data-m="sinc">⏳ Sincronizar</button>
+      </div>
+      <div class="hint vc-dica" id="vc-dica"><b>Ordem de conferência:</b> Master Set na ordem numérica, depois cada coleção. Pegue as cartas físicas nessa mesma ordem e compare. Pra corrigir quantidade ou adicionar carta, vá em <b>🃏 Coleções</b> e toque na carta.</div>
+      <div id="vc-lista"></div>
+      <div class="chips" id="vc-sets" hidden></div>
+      <div id="vc-checklist" hidden></div>
+      <div id="vc-sinc" hidden>
+        <div class="hint" id="c-status" style="display:none; text-align:left; padding:8px 4px"></div>
+        <h2 class="section" style="margin-top:4px">Cadastrar carta nova</h2>
+        <div class="panel">
+          <div class="field"><label>Código (set + número)</label><input id="c-codigo" placeholder="Ex: CRI 047/086" autocomplete="off"></div>
+          <div class="field"><label>Nome da carta *</label><input id="c-nome" placeholder="Ex: Claydol" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false">
+            <div class="sug" id="c-sug"></div></div>
+          <div class="field"><label>Linha evolutiva (se diferente do nome)</label><input id="c-linha" placeholder="Ex: Baltoy" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></div>
+          <div class="row2">
+            <div class="field"><label>Estágio</label><select id="c-estagio"><option>Básico</option><option>Estágio 1</option><option>Estágio 2</option><option>Mega</option><option>Treinador/Energia</option></select></div>
+            <div class="field"><label>Quantidade</label><input id="c-qtd" type="number" min="1" value="1"></div>
+          </div>
+          <div class="field"><label>Set / Coleção</label><select id="c-set">
+            <option>ME04 Caos Ascendente</option><option>ME02.5 Heróis Excelsos</option>
+            <option>ME02 Fogo Fantasmagórico</option><option>ME01 Megaevolução</option>
+            <option>ME05 Escuridão Absoluta</option><option>Amigos de Jornada (JTG)</option>
+            <option>Mega Evolution Promos (MEP)</option><option>Outro</option></select></div>
+          <div class="row2">
+            <div class="field"><label>Acabamento</label><select id="c-acab"><option>Normal</option><option>Reverse Foil</option><option>Foil</option><option>Foil Cosmos</option><option>Full Art / Ilustração Especial</option><option>Promo</option><option>Não sei</option></select></div>
+            <div class="field"><label>Tipo / Elemento</label><select id="c-tipo"><option value="">—</option><option>Fogo</option><option>Água</option><option>Grama</option><option>Elétrico</option><option>Psíquico</option><option>Lutador</option><option>Sombrio</option><option>Metal</option><option>Incolor</option><option>Dragão</option></select></div>
+          </div>
+          <div class="field"><label>Observações</label><input id="c-obs" placeholder="Opcional" autocomplete="off"></div>
+          <button class="btn" id="c-salvar">Salvar carta</button>
+        </div>
+        <h2 class="section">Pendentes de sincronizar <span id="pend-count" style="color:var(--muted);font-weight:500;font-size:13px"></span></h2>
+        <div id="lista-pendentes"><div class="hint">Nada pendente. Cartas cadastradas aqui e metas marcadas com ✓ no fichário aparecem nesta fila — depois é só copiar e colar no chat pra oficializar na planilha.</div></div>
+        <button class="btn" id="c-baixar" style="display:none">⬇️ Baixar arquivo de atualização</button>
+        <button class="btn sec" id="c-copiar" style="display:none">📋 Copiar como texto (alternativa)</button>
+        <button class="btn sec" id="c-limpar" style="display:none">✅ Já apliquei no Excel — limpar fila</button>
+        <div class="hint" id="c-fluxo" style="display:none; text-align:left; padding:10px 4px">Como sincronizar: <b>1)</b> Baixar arquivo · <b>2)</b> no computador, rodar <b>python3 sincronizar.py</b> (na pasta do fichário — aplica no Excel e atualiza o app) · <b>3)</b> voltar aqui e limpar a fila.</div>
+      </div>
+    </section>
+  </main>
+</div>
+<nav>
+  <div class="inner">
+    <button class="on" data-v="fichario">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/></svg>
+      Fichário
+    </button>
+    <button data-v="buscar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      Buscar
+    </button>
+    <button data-v="familias">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="2.4"/><circle cx="13.5" cy="5.5" r="2.4"/><circle cx="13.5" cy="18.5" r="2.4"/><path d="M7 10.8l4.3-3.5M7 13.2l4.3 3.5"/><path d="M15.9 5.5h3.1M15.9 18.5h3.1"/></svg>
+      Famílias
+    </button>
+    <button data-v="stats">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+      Stats
+    </button>
+    <button data-v="conferir">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5h2.2M4 12h2.2M4 18.5h2.2"/><path d="M9.5 5.5H20M9.5 12H20M9.5 18.5H20"/><path d="M3.4 4.9l.9.9 1.4-1.6"/></svg>
+      Conferir<span class="badge-n" id="vc-badge" style="display:none">0</span>
+    </button>
+  </div>
+</nav>
+<div class="sheetwrap" id="selsheet" hidden role="dialog" aria-modal="true" aria-label="Ir para página">
+  <div class="sheet" id="selsheet-body"></div>
+</div>
+<script>
+const DATA = {"atualizadoEm":"2026-08-11","regra":"Charmander → Iniciais → Lendários → Master Set (só Pokémon 001–086); repetidas e o resto na caixa","paginas":[{"n":1,"secao":"🔥 Coleção Charmander","kind":"cartas","slots":[{"t":"falta","fam":"__pagina_charmander__","nome":"Charmander"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"}]},{"n":2,"ate":null,"secao":"🔥⚡ Charmander & Pikachu","kind":"reserva","slots":[]},{"n":3,"secao":"★ Iniciais & Ícones","kind":"cartas","slots":[{"t":"falta","fam":"Bulbasaur","nome":"Bulbasaur"},{"t":"falta","fam":"Bulbasaur","nome":"Ivysaur"},{"t":"falta","fam":"Bulbasaur","nome":"Venusaur"},{"t":"falta","fam":"Charmander","nome":"Charmander"},{"t":"falta","fam":"Charmander","nome":"Charmeleon"},{"t":"falta","fam":"Charmander","nome":"Mega Charizard ex"},{"t":"falta","fam":"Squirtle","nome":"Squirtle"},{"t":"falta","fam":"Squirtle","nome":"Wartortle"},{"t":"falta","fam":"Squirtle","nome":"Blastoise"}]},{"n":4,"secao":"★ Iniciais & Ícones","kind":"cartas","slots":[{"t":"falta","fam":"Pikachu","nome":"Pikachu"},{"t":"falta","fam":"Pikachu","nome":"Raichu"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"}]},{"n":5,"secao":"★ Iniciais & Ícones","kind":"cartas","slots":[{"t":"falta","fam":"Chikorita","nome":"Chikorita"},{"t":"falta","fam":"Chikorita","nome":"Bayleef"},{"t":"falta","fam":"Chikorita","nome":"Meganium"},{"t":"falta","fam":"Cyndaquil","nome":"Cyndaquil"},{"t":"falta","fam":"Cyndaquil","nome":"Quilava"},{"t":"falta","fam":"Cyndaquil","nome":"Typhlosion"},{"t":"falta","fam":"Totodile","nome":"Totodile"},{"t":"falta","fam":"Totodile","nome":"Croconaw"},{"t":"falta","fam":"Totodile","nome":"Mega Feraligatr ex"}]},{"n":6,"secao":"★ Iniciais & Ícones","kind":"cartas","slots":[{"t":"falta","fam":"Treecko","nome":"Treecko"},{"t":"falta","fam":"Treecko","nome":"Grovyle"},{"t":"falta","fam":"Treecko","nome":"Sceptile"},{"t":"falta","fam":"Torchic","nome":"Torchic"},{"t":"falta","fam":"Torchic","nome":"Combusken"},{"t":"falta","fam":"Torchic","nome":"Blaziken"},{"t":"falta","fam":"Mudkip","nome":"Mudkip"},{"t":"falta","fam":"Mudkip","nome":"Marshtomp"},{"t":"falta","fam":"Mudkip","nome":"Swampert"}]},{"n":7,"secao":"★ Iniciais & Ícones","kind":"cartas","slots":[{"t":"falta","fam":"Turtwig","nome":"Turtwig"},{"t":"falta","fam":"Turtwig","nome":"Grotle"},{"t":"falta","fam":"Turtwig","nome":"Torterra"},{"t":"falta","fam":"Chimchar","nome":"Chimchar"},{"t":"falta","fam":"Chimchar","nome":"Monferno"},{"t":"falta","fam":"Chimchar","nome":"Infernape"},{"t":"falta","fam":"Piplup","nome":"Piplup"},{"t":"falta","fam":"Piplup","nome":"Prinplup"},{"t":"falta","fam":"Piplup","nome":"Empoleon"}]},{"n":8,"secao":"★ Iniciais & Ícones","kind":"cartas","slots":[{"t":"falta","fam":"Snivy","nome":"Snivy"},{"t":"falta","fam":"Snivy","nome":"Servine"},{"t":"falta","fam":"Snivy","nome":"Serperior"},{"t":"falta","fam":"Tepig","nome":"Tepig"},{"t":"falta","fam":"Tepig","nome":"Pignite"},{"t":"falta","fam":"Tepig","nome":"Emboar"},{"t":"falta","fam":"Oshawott","nome":"Oshawott"},{"t":"falta","fam":"Oshawott","nome":"Dewott"},{"t":"falta","fam":"Oshawott","nome":"Samurott"}]},{"n":9,"secao":"★ Iniciais & Ícones","kind":"cartas","slots":[{"t":"falta","fam":"Chespin","nome":"Chespin"},{"t":"falta","fam":"Chespin","nome":"Quilladin"},{"t":"falta","fam":"Chespin","nome":"Chesnaught"},{"t":"falta","fam":"Fennekin","nome":"Fennekin"},{"t":"falta","fam":"Fennekin","nome":"Braixen"},{"t":"falta","fam":"Fennekin","nome":"Delphox"},{"t":"falta","fam":"Froakie","nome":"Froakie"},{"t":"falta","fam":"Froakie","nome":"Frogadier"},{"t":"falta","fam":"Froakie","nome":"Mega Greninja ex"}]},{"n":10,"secao":"★ Iniciais & Ícones","kind":"cartas","slots":[{"t":"falta","fam":"Rowlet","nome":"Rowlet"},{"t":"falta","fam":"Rowlet","nome":"Dartrix"},{"t":"falta","fam":"Rowlet","nome":"Decidueye"},{"t":"falta","fam":"Litten","nome":"Litten"},{"t":"falta","fam":"Litten","nome":"Torracat"},{"t":"falta","fam":"Litten","nome":"Incineroar"},{"t":"falta","fam":"Popplio","nome":"Popplio"},{"t":"falta","fam":"Popplio","nome":"Brionne"},{"t":"falta","fam":"Popplio","nome":"Primarina"}]},{"n":11,"secao":"★ Iniciais & Ícones","kind":"cartas","slots":[{"t":"falta","fam":"Grookey","nome":"Grookey"},{"t":"falta","fam":"Grookey","nome":"Thwackey"},{"t":"falta","fam":"Grookey","nome":"Rillaboom"},{"t":"falta","fam":"Scorbunny","nome":"Scorbunny"},{"t":"falta","fam":"Scorbunny","nome":"Raboot"},{"t":"falta","fam":"Scorbunny","nome":"Cinderace"},{"t":"falta","fam":"Sobble","nome":"Sobble"},{"t":"falta","fam":"Sobble","nome":"Drizzile"},{"t":"falta","fam":"Sobble","nome":"Inteleon"}]},{"n":12,"secao":"★ Iniciais & Ícones","kind":"cartas","slots":[{"t":"falta","fam":"Sprigatito","nome":"Sprigatito"},{"t":"falta","fam":"Sprigatito","nome":"Floragato"},{"t":"falta","fam":"Sprigatito","nome":"Meowscarada"},{"t":"falta","fam":"Fuecoco","nome":"Fuecoco"},{"t":"falta","fam":"Fuecoco","nome":"Crocalor"},{"t":"falta","fam":"Fuecoco","nome":"Skeledirge"},{"t":"falta","fam":"Quaxly","nome":"Quaxly"},{"t":"falta","fam":"Quaxly","nome":"Quaxwell"},{"t":"falta","fam":"Quaxly","nome":"Quaquaval"}]},{"n":13,"ate":14,"secao":"★ Iniciais & Ícones","kind":"reserva","slots":[]},{"n":15,"secao":"⭐ Lendários","kind":"cartas","slots":[{"t":"falta","fam":"Moltres","nome":"Moltres"},{"t":"livre"},{"t":"livre"},{"t":"falta","fam":"Raikou","nome":"Raikou"},{"t":"livre"},{"t":"livre"},{"t":"falta","fam":"Ho-Oh","nome":"Ho-Oh"},{"t":"livre"},{"t":"livre"}]},{"n":16,"secao":"⭐ Lendários","kind":"cartas","slots":[{"t":"falta","fam":"Deoxys","nome":"Deoxys (forma 1)"},{"t":"falta","fam":"Deoxys","nome":"Deoxys (forma 2)"},{"t":"falta","fam":"Deoxys","nome":"Deoxys (forma 3)"},{"t":"falta","fam":"Deoxys","nome":"Deoxys (forma 4)"},{"t":"livre"},{"t":"livre"},{"t":"falta","fam":"Cobalion","nome":"Cobalion ex"},{"t":"livre"},{"t":"livre"}]},{"n":17,"secao":"⭐ Lendários","kind":"cartas","slots":[{"t":"falta","fam":"Reshiram","nome":"N's Reshiram"},{"t":"livre"},{"t":"livre"},{"t":"falta","fam":"Keldeo","nome":"Keldeo"},{"t":"livre"},{"t":"livre"},{"t":"falta","fam":"Xerneas","nome":"Xerneas"},{"t":"livre"},{"t":"livre"}]},{"n":18,"secao":"⭐ Lendários","kind":"cartas","slots":[{"t":"falta","fam":"Eternatus","nome":"Eternatus"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"}]},{"n":19,"ate":20,"secao":"⭐ Lendários","kind":"reserva","slots":[]},{"n":21,"secao":"🎯 Master Set — Caos Ascendente","kind":"cartas","slots":[{"t":"falta","fam":"Master Set CRI","nome":"001 Weedle"},{"t":"falta","fam":"Master Set CRI","nome":"002 Kakuna"},{"t":"falta","fam":"Master Set CRI","nome":"003 Beedrill ex"},{"t":"falta","fam":"Master Set CRI","nome":"004 Carnivine"},{"t":"falta","fam":"Master Set CRI","nome":"005 Chespin"},{"t":"falta","fam":"Master Set CRI","nome":"006 Quilladin"},{"t":"falta","fam":"Master Set CRI","nome":"007 Chesnaught"},{"t":"falta","fam":"Master Set CRI","nome":"008 Vulpix"},{"t":"falta","fam":"Master Set CRI","nome":"009 Ninetales"}]},{"n":22,"secao":"🎯 Master Set — Caos Ascendente","kind":"cartas","slots":[{"t":"falta","fam":"Master Set CRI","nome":"010 Ho-Oh"},{"t":"falta","fam":"Master Set CRI","nome":"011 Fennekin"},{"t":"falta","fam":"Master Set CRI","nome":"012 Braixen"},{"t":"falta","fam":"Master Set CRI","nome":"013 Delphox"},{"t":"falta","fam":"Master Set CRI","nome":"014 Litleo"},{"t":"falta","fam":"Master Set CRI","nome":"015 Mega Pyroar ex"},{"t":"falta","fam":"Master Set CRI","nome":"016 Remoraid"},{"t":"falta","fam":"Master Set CRI","nome":"017 Octillery"},{"t":"falta","fam":"Master Set CRI","nome":"018 Delibird"}]},{"n":23,"secao":"🎯 Master Set — Caos Ascendente","kind":"cartas","slots":[{"t":"falta","fam":"Master Set CRI","nome":"019 Keldeo"},{"t":"falta","fam":"Master Set CRI","nome":"020 Froakie"},{"t":"falta","fam":"Master Set CRI","nome":"021 Frogadier"},{"t":"falta","fam":"Master Set CRI","nome":"022 Mega Greninja ex"},{"t":"falta","fam":"Master Set CRI","nome":"023 Bergmite"},{"t":"falta","fam":"Master Set CRI","nome":"024 Avalugg"},{"t":"falta","fam":"Master Set CRI","nome":"025 Wimpod"},{"t":"falta","fam":"Master Set CRI","nome":"026 Golisopod"},{"t":"falta","fam":"Master Set CRI","nome":"027 Mareep"}]},{"n":24,"secao":"🎯 Master Set — Caos Ascendente","kind":"cartas","slots":[{"t":"falta","fam":"Master Set CRI","nome":"028 Flaaffy"},{"t":"falta","fam":"Master Set CRI","nome":"029 Ampharos"},{"t":"falta","fam":"Master Set CRI","nome":"030 Emolga"},{"t":"falta","fam":"Master Set CRI","nome":"031 Deoxys"},{"t":"falta","fam":"Master Set CRI","nome":"032 Deoxys"},{"t":"falta","fam":"Master Set CRI","nome":"033 Deoxys"},{"t":"falta","fam":"Master Set CRI","nome":"034 Deoxys"},{"t":"falta","fam":"Master Set CRI","nome":"035 Mega Floette ex"},{"t":"falta","fam":"Master Set CRI","nome":"036 Espurr"}]},{"n":25,"secao":"🎯 Master Set — Caos Ascendente","kind":"cartas","slots":[{"t":"falta","fam":"Master Set CRI","nome":"037 Meowstic"},{"t":"falta","fam":"Master Set CRI","nome":"038 Phantump"},{"t":"falta","fam":"Master Set CRI","nome":"039 Trevenant"},{"t":"falta","fam":"Master Set CRI","nome":"040 Pumpkaboo"},{"t":"falta","fam":"Master Set CRI","nome":"041 Gourgeist ex"},{"t":"falta","fam":"Master Set CRI","nome":"042 Xerneas"},{"t":"falta","fam":"Master Set CRI","nome":"043 Sudowoodo"},{"t":"falta","fam":"Master Set CRI","nome":"044 Phanpy"},{"t":"falta","fam":"Master Set CRI","nome":"045 Donphan"}]},{"n":26,"secao":"🎯 Master Set — Caos Ascendente","kind":"cartas","slots":[{"t":"falta","fam":"Master Set CRI","nome":"046 Baltoy"},{"t":"falta","fam":"Master Set CRI","nome":"047 Claydol"},{"t":"falta","fam":"Master Set CRI","nome":"048 Mega Gallade ex"},{"t":"falta","fam":"Master Set CRI","nome":"049 Zubat"},{"t":"falta","fam":"Master Set CRI","nome":"050 Golbat"},{"t":"falta","fam":"Master Set CRI","nome":"051 Crobat"},{"t":"falta","fam":"Master Set CRI","nome":"052 Qwilfish"},{"t":"falta","fam":"Master Set CRI","nome":"053 Stunky"},{"t":"falta","fam":"Master Set CRI","nome":"054 Skuntank"}]},{"n":27,"secao":"🎯 Master Set — Caos Ascendente","kind":"cartas","slots":[{"t":"falta","fam":"Master Set CRI","nome":"055 Krookodile ex"},{"t":"falta","fam":"Master Set CRI","nome":"056 Trubbish"},{"t":"falta","fam":"Master Set CRI","nome":"057 Garbodor"},{"t":"falta","fam":"Master Set CRI","nome":"058 Skrelp"},{"t":"falta","fam":"Master Set CRI","nome":"059 Beldum"},{"t":"falta","fam":"Master Set CRI","nome":"060 Metang"},{"t":"falta","fam":"Master Set CRI","nome":"061 Metagross"},{"t":"falta","fam":"Master Set CRI","nome":"062 Ferroseed"},{"t":"falta","fam":"Master Set CRI","nome":"063 Ferrothorn"}]},{"n":28,"secao":"🎯 Master Set — Caos Ascendente","kind":"cartas","slots":[{"t":"falta","fam":"Master Set CRI","nome":"064 Cobalion ex"},{"t":"falta","fam":"Master Set CRI","nome":"065 Mega Dragalge ex"},{"t":"falta","fam":"Master Set CRI","nome":"066 Goomy"},{"t":"falta","fam":"Master Set CRI","nome":"067 Sliggoo"},{"t":"falta","fam":"Master Set CRI","nome":"068 Goodra"},{"t":"falta","fam":"Master Set CRI","nome":"069 Tauros"},{"t":"falta","fam":"Master Set CRI","nome":"070 Patrat"},{"t":"falta","fam":"Master Set CRI","nome":"071 Watchog"},{"t":"falta","fam":"Master Set CRI","nome":"072 Minccino"}]},{"n":29,"secao":"🎯 Master Set — Caos Ascendente","kind":"cartas","slots":[{"t":"falta","fam":"Master Set CRI","nome":"073 Cinccino ex"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"},{"t":"livre"}]},{"n":30,"ate":78,"secao":"Reserva geral","kind":"reserva","slots":[]}],"familias":[],"treinadores":[],"toploader":[],"cartas":[],"repTotal":0};
+const SETS = [{"code":"CRI","nome":"Caos Ascendente","serie":"ME04","planilha":"ME04 Caos Ascendente","oficial":86,"cartas":[["001","Weedle","C","P","Grama","Básico"],["002","Kakuna","C","P","Grama","Estágio 1"],["003","Beedrill ex","RR","P","Grama","Estágio 2"],["004","Carnivine","C","P","Grama","Básico"],["005","Chespin","C","P","Grama","Básico"],["006","Quilladin","C","P","Grama","Estágio 1"],["007","Chesnaught","R","P","Grama","Estágio 2"],["008","Vulpix","C","P","Fogo","Básico"],["009","Ninetales","U","P","Fogo","Estágio 1"],["010","Ho-Oh","R","P","Fogo","Básico"],["011","Fennekin","C","P","Fogo","Básico"],["012","Braixen","C","P","Fogo","Estágio 1"],["013","Delphox","R","P","Fogo","Estágio 2"],["014","Litleo","C","P","Fogo","Básico"],["015","Mega Pyroar ex","RR","P","Fogo","Estágio 1"],["016","Remoraid","C","P","Água","Básico"],["017","Octillery","C","P","Água","Estágio 1"],["018","Delibird","U","P","Água","Básico"],["019","Keldeo","R","P","Água","Básico"],["020","Froakie","C","P","Água","Básico"],["021","Frogadier","C","P","Água","Estágio 1"],["022","Mega Greninja ex","RR","P","Água","Estágio 2"],["023","Bergmite","C","P","Água","Básico"],["024","Avalugg","U","P","Água","Estágio 1"],["025","Wimpod","C","P","Água","Básico"],["026","Golisopod","U","P","Água","Estágio 1"],["027","Mareep","C","P","Elétrico","Básico"],["028","Flaaffy","C","P","Elétrico","Estágio 1"],["029","Ampharos","R","P","Elétrico","Estágio 2"],["030","Emolga","C","P","Elétrico","Básico"],["031","Deoxys","U","P","Psíquico","Básico"],["032","Deoxys","U","P","Psíquico","Básico"],["033","Deoxys","U","P","Psíquico","Básico"],["034","Deoxys","U","P","Psíquico","Básico"],["035","Mega Floette ex","RR","P","Psíquico","Básico"],["036","Espurr","C","P","Psíquico","Básico"],["037","Meowstic","U","P","Psíquico","Estágio 1"],["038","Phantump","C","P","Psíquico","Básico"],["039","Trevenant","R","P","Psíquico","Estágio 1"],["040","Pumpkaboo","C","P","Psíquico","Básico"],["041","Gourgeist ex","RR","P","Psíquico","Estágio 1"],["042","Xerneas","R","P","Psíquico","Básico"],["043","Sudowoodo","U","P","Lutador","Básico"],["044","Phanpy","C","P","Lutador","Básico"],["045","Donphan","C","P","Lutador","Estágio 1"],["046","Baltoy","C","P","Lutador","Básico"],["047","Claydol","U","P","Lutador","Estágio 1"],["048","Mega Gallade ex","RR","P","Lutador","Estágio 2"],["049","Zubat","C","P","Sombrio","Básico"],["050","Golbat","C","P","Sombrio","Estágio 1"],["051","Crobat","R","P","Sombrio","Estágio 2"],["052","Qwilfish","C","P","Sombrio","Básico"],["053","Stunky","C","P","Sombrio","Básico"],["054","Skuntank","U","P","Sombrio","Estágio 1"],["055","Krookodile ex","RR","P","Sombrio","Estágio 2"],["056","Trubbish","C","P","Sombrio","Básico"],["057","Garbodor","U","P","Sombrio","Estágio 1"],["058","Skrelp","C","P","Sombrio","Básico"],["059","Beldum","C","P","Metal","Básico"],["060","Metang","C","P","Metal","Estágio 1"],["061","Metagross","U","P","Metal","Estágio 2"],["062","Ferroseed","C","P","Metal","Básico"],["063","Ferrothorn","U","P","Metal","Estágio 1"],["064","Cobalion ex","RR","P","Metal","Básico"],["065","Mega Dragalge ex","RR","P","Dragão","Estágio 1"],["066","Goomy","C","P","Dragão","Básico"],["067","Sliggoo","C","P","Dragão","Estágio 1"],["068","Goodra","R","P","Dragão","Estágio 2"],["069","Tauros","U","P","Incolor","Básico"],["070","Patrat","C","P","Incolor","Básico"],["071","Watchog","C","P","Incolor","Estágio 1"],["072","Minccino","C","P","Incolor","Básico"],["073","Cinccino ex","RR","P","Incolor","Estágio 1"],["074","Apólice de Adversidade","U","T","","Ferramenta"],["075","Floette Ange","U","T","","Estádio"],["076","Tranquilidade do AZ","U","T","","Apoiador"],["077","Emma","U","T","","Apoiador"],["078","Rede Grande de Arrasto","U","T","","Item"],["079","Philippe","U","T","","Apoiador"],["080","Torre Prisma","U","T","","Estádio"],["081","Show da Roxie","U","T","","Apoiador"],["082","Cartão Vermelho Especial","U","T","","Item"],["083","Tomo da Transformação","U","T","","Item"],["084","Energia Water Borbulhante","R","E","","Especial"],["085","Energia Metal Magnética","R","E","","Especial"],["086","Energia Fire Nitro","R","E","","Especial"],["087","Chespin","AR","P","Grama","Básico"],["088","Froakie","AR","P","Água","Básico"],["089","Frogadier","AR","P","Água","Estágio 1"],["090","Ampharos","AR","P","Elétrico","Estágio 2"],["091","Xerneas","AR","P","Psíquico","Básico"],["092","Claydol","AR","P","Lutador","Estágio 1"],["093","Crobat","AR","P","Sombrio","Estágio 2"],["094","Metang","AR","P","Metal","Estágio 1"],["095","Sliggoo","AR","P","Dragão","Estágio 1"],["096","Tauros","AR","P","Incolor","Básico"],["097","Watchog","AR","P","Incolor","Estágio 1"],["098","Beedrill ex","UR","P","Grama","Estágio 2"],["099","Mega Pyroar ex","UR","P","Fogo","Estágio 1"],["100","Mega Greninja ex","UR","P","Água","Estágio 2"],["101","Mega Floette ex","UR","P","Psíquico","Básico"],["102","Gourgeist ex","UR","P","Psíquico","Estágio 1"],["103","Cobalion ex","UR","P","Metal","Básico"],["104","Mega Dragalge ex","UR","P","Dragão","Estágio 1"],["105","Cinccino ex","UR","P","Incolor","Estágio 1"],["106","Tranquilidade do AZ","UR","T","","Apoiador"],["107","Emma","UR","T","","Apoiador"],["108","Recuperação de Energia","UR","T","","Item"],["109","Sorvetão Jumbo","UR","T","","Item"],["110","Philippe","UR","T","","Apoiador"],["111","Torre Prisma","UR","T","","Estádio"],["112","Show da Roxie","UR","T","","Apoiador"],["113","Cartão Vermelho Especial","UR","T","","Item"],["114","Praia de Surfista","UR","T","","Estádio"],["115","Sucateador de Ferramentas","UR","T","","Item"],["116","Mega Greninja ex","SAR","P","Água","Estágio 2"],["117","Mega Floette ex","SAR","P","Psíquico","Básico"],["118","Mega Dragalge ex","SAR","P","Dragão","Estágio 1"],["119","Cinccino ex","SAR","P","Incolor","Estágio 1"],["120","Tranquilidade do AZ","SAR","T","","Apoiador"],["121","Show da Roxie","SAR","T","","Apoiador"],["122","Mega Greninja ex","SEC","P","Água","Estágio 2"]],"img":"me/me04"},{"code":"MEG","nome":"Megaevolução","serie":"ME01","planilha":"ME01 Megaevolução","oficial":132,"cartas":[["001","Bulbasaur","C","P","Grama","Básico"],["002","Ivysaur","C","P","Grama","Estágio 1"],["003","Mega Venusaur ex","RR","P","Grama","Estágio 2"],["004","Exeggcute","C","P","Grama","Básico"],["005","Exeggutor","U","P","Grama","Estágio 1"],["006","Tangela","C","P","Grama","Básico"],["007","Tangrowth","U","P","Grama","Estágio 1"],["008","Chikorita","C","P","Grama","Básico"],["009","Bayleef","C","P","Grama","Estágio 1"],["010","Meganium","R","P","Grama","Estágio 2"],["011","Shuckle","U","P","Grama","Básico"],["012","Celebi","U","P","Grama","Básico"],["013","Seedot","C","P","Grama","Básico"],["014","Nuzleaf","C","P","Grama","Estágio 1"],["015","Shiftry","U","P","Grama","Estágio 2"],["016","Nincada","C","P","Grama","Básico"],["017","Ninjask","U","P","Grama","Estágio 1"],["018","Dhelmise","C","P","Grama","Básico"],["019","Vulpix","C","P","Fogo","Básico"],["020","Ninetales","U","P","Fogo","Estágio 1"],["021","Numel","C","P","Fogo","Básico"],["022","Mega Camerupt ex","RR","P","Fogo","Estágio 1"],["023","Litleo","C","P","Fogo","Básico"],["024","Pyroar","U","P","Fogo","Estágio 1"],["025","Volcanion","U","P","Fogo","Básico"],["026","Scorbunny","C","P","Fogo","Básico"],["027","Raboot","C","P","Fogo","Estágio 1"],["028","Cinderace","R","P","Fogo","Estágio 2"],["029","Sizzlipede","C","P","Fogo","Básico"],["030","Centiskorch","U","P","Fogo","Estágio 1"],["031","Chi-Yu","U","P","Fogo","Básico"],["032","Mantine","C","P","Água","Básico"],["033","Corphish","C","P","Água","Básico"],["034","Kyogre","R","P","Água","Básico"],["035","Snover","C","P","Água","Básico"],["036","Mega Abomasnow ex","RR","P","Água","Estágio 1"],["037","Clauncher","C","P","Água","Básico"],["038","Clawitzer","R","P","Água","Estágio 1"],["039","Sobble","C","P","Água","Básico"],["040","Drizzile","C","P","Água","Estágio 1"],["041","Inteleon","U","P","Água","Estágio 2"],["042","Snom","C","P","Água","Básico"],["043","Frosmoth","U","P","Água","Estágio 1"],["044","Eiscue","C","P","Água","Básico"],["045","Magnemite","C","P","Elétrico","Básico"],["046","Magneton","C","P","Elétrico","Estágio 1"],["047","Magnezone","U","P","Elétrico","Estágio 2"],["048","Raikou","R","P","Elétrico","Básico"],["049","Electrike","C","P","Elétrico","Básico"],["050","Mega Manectric ex","RR","P","Elétrico","Estágio 1"],["051","Pachirisu","C","P","Elétrico","Básico"],["052","Helioptile","C","P","Elétrico","Básico"],["053","Heliolisk","C","P","Elétrico","Estágio 1"],["054","Abra","C","P","Psíquico","Básico"],["055","Kadabra","U","P","Psíquico","Estágio 1"],["056","Alakazam","R","P","Psíquico","Estágio 2"],["057","Jynx","C","P","Psíquico","Básico"],["058","Ralts","C","P","Psíquico","Básico"],["059","Kirlia","C","P","Psíquico","Estágio 1"],["060","Mega Gardevoir ex","RR","P","Psíquico","Estágio 2"],["061","Shedinja","U","P","Psíquico","Estágio 1"],["062","Spoink","C","P","Psíquico","Básico"],["063","Grumpig","U","P","Psíquico","Estágio 1"],["064","Xerneas","R","P","Psíquico","Básico"],["065","Greavard","C","P","Psíquico","Básico"],["066","Houndstone","U","P","Psíquico","Estágio 1"],["067","Gimmighoul","C","P","Psíquico","Básico"],["068","Sandshrew","C","P","Lutador","Básico"],["069","Sandslash","C","P","Lutador","Estágio 1"],["070","Onix","C","P","Lutador","Básico"],["071","Tyrogue","C","P","Lutador","Básico"],["072","Makuhita","C","P","Lutador","Básico"],["073","Hariyama","R","P","Lutador","Estágio 1"],["074","Lunatone","R","P","Lutador","Básico"],["075","Solrock","U","P","Lutador","Básico"],["076","Riolu","C","P","Lutador","Básico"],["077","Mega Lucario ex","RR","P","Lutador","Estágio 1"],["078","Croagunk","C","P","Lutador","Básico"],["079","Toxicroak","C","P","Lutador","Estágio 1"],["080","Marshadow","U","P","Lutador","Básico"],["081","Stonjourner","U","P","Lutador","Básico"],["082","Nacli","C","P","Lutador","Básico"],["083","Naclstack","C","P","Lutador","Estágio 1"],["084","Garganacl","U","P","Lutador","Estágio 2"],["085","Crawdaunt","U","P","Sombrio","Estágio 1"],["086","Mega Absol ex","RR","P","Sombrio","Básico"],["087","Spiritomb","U","P","Sombrio","Básico"],["088","Yveltal","R","P","Sombrio","Básico"],["089","Nickit","C","P","Sombrio","Básico"],["090","Thievul","C","P","Sombrio","Estágio 1"],["091","Shroodle","C","P","Sombrio","Básico"],["092","Grafaiai","C","P","Sombrio","Estágio 1"],["093","Steelix","R","P","Metal","Estágio 1"],["094","Mega Mawile ex","RR","P","Metal","Básico"],["095","Dialga","R","P","Metal","Básico"],["096","Tinkatink","C","P","Metal","Básico"],["097","Tinkatuff","C","P","Metal","Estágio 1"],["098","Tinkaton","U","P","Metal","Estágio 2"],["099","Gholdengo","U","P","Metal","Estágio 1"],["100","Mega Latias ex","RR","P","Dragão","Básico"],["101","Latios","U","P","Dragão","Básico"],["102","Spearow","C","P","Incolor","Básico"],["103","Fearow","C","P","Incolor","Estágio 1"],["104","Mega Kangaskhan ex","RR","P","Incolor","Básico"],["105","Delibird","C","P","Incolor","Básico"],["106","Miltank","C","P","Incolor","Básico"],["107","Buneary","C","P","Incolor","Básico"],["108","Lopunny","C","P","Incolor","Estágio 1"],["109","Yungoos","C","P","Incolor","Básico"],["110","Gumshoos","U","P","Incolor","Estágio 1"],["111","Stufful","C","P","Incolor","Básico"],["112","Bewear","C","P","Incolor","Estágio 1"],["113","Traquinagem da Acerola","U","T","","Apoiador"],["114","Ordem da Chefia","U","T","","Apoiador"],["115","Substituição de Energia","C","T","","Item"],["116","Gongo de Luta","U","T","","Item"],["117","Floresta da Vitalidade","U","T","","Estádio"],["118","Defensor Férreo","U","T","","Item"],["119","Determinação da Lílian","U","T","","Apoiador"],["120","Barganha do Ten. Surge","U","T","","Apoiador"],["121","Megassinal","U","T","","Item"],["122","Jardim Misterioso","U","T","","Estádio"],["123","Dama do Centro Pokémon","C","T","","Apoiador"],["124","Suplemento Premium Pro","U","T","","Item"],["125","Doce Raro","C","T","","Item"],["126","Repelente","U","T","","Item"],["127","Ruínas Arriscadas","U","T","","Estádio"],["128","Relógio Insólito","U","T","","Item"],["129","Praia de Surfista","U","T","","Estádio"],["130","Substituição","C","T","","Item"],["131","Ultra Bola","C","T","","Item"],["132","Compaixão do Wally","U","T","","Apoiador"],["133","Bulbasaur","AR","P","Grama","Básico"],["134","Ivysaur","AR","P","Grama","Estágio 1"],["135","Exeggutor","AR","P","Grama","Estágio 1"],["136","Shuckle","AR","P","Grama","Básico"],["137","Ninjask","AR","P","Grama","Estágio 1"],["138","Vulpix","AR","P","Fogo","Básico"],["139","Litleo","AR","P","Fogo","Básico"],["140","Snover","AR","P","Água","Básico"],["141","Clawitzer","AR","P","Água","Estágio 1"],["142","Inteleon","AR","P","Água","Estágio 2"],["143","Helioptile","AR","P","Elétrico","Básico"],["144","Shedinja","AR","P","Psíquico","Estágio 1"],["145","Houndstone","AR","P","Psíquico","Estágio 1"],["146","Marshadow","AR","P","Lutador","Básico"],["147","Garganacl","AR","P","Lutador","Estágio 2"],["148","Spiritomb","AR","P","Sombrio","Básico"],["149","Shroodle","AR","P","Sombrio","Básico"],["150","Steelix","AR","P","Metal","Estágio 1"],["151","Spearow","AR","P","Incolor","Básico"],["152","Delibird","AR","P","Incolor","Básico"],["153","Gumshoos","AR","P","Incolor","Estágio 1"],["154","Stufful","AR","P","Incolor","Básico"],["155","Mega Venusaur ex","UR","P","Grama","Estágio 2"],["156","Mega Camerupt ex","UR","P","Fogo","Estágio 1"],["157","Mega Abomasnow ex","UR","P","Água","Estágio 1"],["158","Mega Manectric ex","UR","P","Elétrico","Estágio 1"],["159","Mega Gardevoir ex","UR","P","Psíquico","Estágio 2"],["160","Mega Lucario ex","UR","P","Lutador","Estágio 1"],["161","Mega Absol ex","UR","P","Sombrio","Básico"],["162","Mega Mawile ex","UR","P","Metal","Básico"],["163","Mega Latias ex","UR","P","Dragão","Básico"],["164","Mega Kangaskhan ex","UR","P","Incolor","Básico"],["165","Traquinagem da Acerola","UR","T","","Apoiador"],["166","Balão de Ar","UR","T","","Ferramenta"],["167","Poffin de Colega","UR","T","","Item"],["168","Gongo de Luta","UR","T","","Item"],["169","Determinação da Lílian","UR","T","","Apoiador"],["170","Barganha do Ten. Surge","UR","T","","Apoiador"],["171","Megassinal","UR","T","","Item"],["172","Jardim Misterioso","UR","T","","Estádio"],["173","Maca Noturna","UR","T","","Item"],["174","Suplemento Premium Pro","UR","T","","Item"],["175","Doce Raro","UR","T","","Item"],["176","Compaixão do Wally","UR","T","","Apoiador"],["177","Mega Venusaur ex","SAR","P","Grama","Estágio 2"],["178","Mega Gardevoir ex","SAR","P","Psíquico","Estágio 2"],["179","Mega Lucario ex","SAR","P","Lutador","Estágio 1"],["180","Mega Absol ex","SAR","P","Sombrio","Básico"],["181","Mega Latias ex","SAR","P","Dragão","Básico"],["182","Mega Kangaskhan ex","SAR","P","Incolor","Básico"],["183","Traquinagem da Acerola","SAR","T","","Apoiador"],["184","Determinação da Lílian","SAR","T","","Apoiador"],["185","Barganha do Ten. Surge","SAR","T","","Apoiador"],["186","Compaixão do Wally","SAR","T","","Apoiador"],["187","Mega Gardevoir ex","SEC","P","Psíquico","Estágio 2"],["188","Mega Lucario ex","SEC","P","Lutador","Estágio 1"]],"img":"me/me01"},{"code":"PFL","nome":"Fogo Fantasmagórico","serie":"ME02","planilha":"ME02 Fogo Fantasmagórico","oficial":94,"cartas":[["001","Oddish","C","P","Grama","Básico"],["002","Gloom","C","P","Grama","Estágio 1"],["003","Vileplume","R","P","Grama","Estágio 2"],["004","Mega Heracross ex","RR","P","Grama","Básico"],["005","Lotad","C","P","Grama","Básico"],["006","Lombre","C","P","Grama","Estágio 1"],["007","Ludicolo","U","P","Grama","Estágio 2"],["008","Genesect","R","P","Grama","Básico"],["009","Nymble","C","P","Grama","Básico"],["010","Lokix","U","P","Grama","Estágio 1"],["011","Charmander","C","P","Fogo","Básico"],["012","Charmeleon","C","P","Fogo","Estágio 1"],["013","Mega Charizard X ex","RR","P","Fogo","Estágio 2"],["014","Moltres","R","P","Fogo","Básico"],["015","Darumaka","C","P","Fogo","Básico"],["016","Darmanitan","U","P","Fogo","Estágio 1"],["017","Reshiram","R","P","Fogo","Básico"],["018","Oricorio ex","RR","P","Fogo","Básico"],["019","Charcadet","C","P","Fogo","Básico"],["020","Ceruledge","U","P","Fogo","Estágio 1"],["021","Seel","C","P","Água","Básico"],["022","Dewgong","C","P","Água","Estágio 1"],["023","Swinub","C","P","Água","Básico"],["024","Piloswine","C","P","Água","Estágio 1"],["025","Mamoswine","U","P","Água","Estágio 2"],["026","Suicune","R","P","Água","Básico"],["027","Piplup","C","P","Água","Básico"],["028","Prinplup","C","P","Água","Estágio 1"],["029","Rotom ex","RR","P","Elétrico","Básico"],["030","Yamper","C","P","Elétrico","Básico"],["031","Boltund","C","P","Elétrico","Estágio 1"],["032","Pawmi","C","P","Elétrico","Básico"],["033","Pawmo","C","P","Elétrico","Estágio 1"],["034","Pawmot","R","P","Elétrico","Estágio 2"],["035","Misdreavus","C","P","Psíquico","Básico"],["036","Mismagius ex","RR","P","Psíquico","Estágio 1"],["037","Snubbull","C","P","Psíquico","Básico"],["038","Granbull","U","P","Psíquico","Estágio 1"],["039","Cresselia","U","P","Psíquico","Básico"],["040","Meloetta","U","P","Psíquico","Básico"],["041","Mega Diancie ex","RR","P","Psíquico","Básico"],["042","Mimikyu","C","P","Psíquico","Básico"],["043","Milcery","C","P","Psíquico","Básico"],["044","Alcremie","U","P","Psíquico","Estágio 1"],["045","Zacian","R","P","Psíquico","Básico"],["046","Bramblin","C","P","Psíquico","Básico"],["047","Brambleghast","U","P","Psíquico","Estágio 1"],["048","Tauros de Paldea","U","P","Lutador","Básico"],["049","Gligar","C","P","Lutador","Básico"],["050","Gliscor","U","P","Lutador","Estágio 1"],["051","Trapinch","C","P","Lutador","Básico"],["052","Vibrava","C","P","Lutador","Estágio 1"],["053","Flygon","R","P","Lutador","Estágio 2"],["054","Gastly","C","P","Sombrio","Básico"],["055","Haunter","U","P","Sombrio","Estágio 1"],["056","Mega Gengar ex","RR","P","Sombrio","Estágio 2"],["057","Murkrow","C","P","Sombrio","Básico"],["058","Honchkrow","U","P","Sombrio","Estágio 1"],["059","Sableye","C","P","Sombrio","Básico"],["060","Carvanha","C","P","Sombrio","Básico"],["061","Mega Sharpedo ex","RR","P","Sombrio","Estágio 1"],["062","Seviper","U","P","Sombrio","Básico"],["063","Absol","C","P","Sombrio","Básico"],["064","Sandile","C","P","Sombrio","Básico"],["065","Krokorok","C","P","Sombrio","Estágio 1"],["066","Krookodile","U","P","Sombrio","Estágio 2"],["067","Toxel","C","P","Sombrio","Básico"],["068","Toxtricity","R","P","Sombrio","Estágio 1"],["069","Eternatus","U","P","Sombrio","Básico"],["070","Empoleon ex","RR","P","Metal","Estágio 2"],["071","Bronzor","C","P","Metal","Básico"],["072","Bronzong","U","P","Metal","Estágio 1"],["073","Togedemaru","C","P","Metal","Básico"],["074","Duraludon","C","P","Metal","Básico"],["075","Archaludon","U","P","Metal","Estágio 1"],["076","Jigglypuff","C","P","Incolor","Básico"],["077","Wigglytuff","U","P","Incolor","Estágio 1"],["078","Aipom","C","P","Incolor","Básico"],["079","Ambipom","R","P","Incolor","Estágio 1"],["080","Smeargle","C","P","Incolor","Básico"],["081","Zigzagoon","C","P","Incolor","Básico"],["082","Linoone","U","P","Incolor","Estágio 1"],["083","Buneary","C","P","Incolor","Básico"],["084","Mega Lopunny ex","RR","P","Incolor","Estágio 1"],["085","Jaula de Batalha","U","T","","Estádio"],["086","Maçarico","U","T","","Item"],["087","Dawn","U","T","","Apoiador"],["088","Vale Vertiginoso","U","T","","Estádio"],["089","Cuspidor de Fogo","U","T","","Apoiador"],["090","Artimanha do Funesto","U","T","","Apoiador"],["091","Sorvetão Jumbo","U","T","","Item"],["092","Capacete Punk","U","T","","Ferramenta"],["093","Pingente Sagrado","U","T","","Ferramenta"],["094","Fragmento Encantado","U","T","","Item"],["095","Ludicolo","AR","P","Grama","Estágio 2"],["096","Nymble","AR","P","Grama","Básico"],["097","Dewgong","AR","P","Água","Estágio 1"],["098","Piplup","AR","P","Água","Básico"],["099","Yamper","AR","P","Elétrico","Básico"],["100","Zacian","AR","P","Psíquico","Básico"],["101","Flygon","AR","P","Lutador","Estágio 2"],["102","Wooper de Paldea","AR","P","Sombrio","Básico"],["103","Toxtricity","AR","P","Sombrio","Estágio 1"],["104","Togedemaru","AR","P","Metal","Básico"],["105","Wigglytuff","AR","P","Incolor","Estágio 1"],["106","Meowth","AR","P","Incolor","Básico"],["107","Ambipom","AR","P","Incolor","Estágio 1"],["108","Mega Heracross ex","UR","P","Grama","Básico"],["109","Mega Charizard X ex","UR","P","Fogo","Estágio 2"],["110","Oricorio ex","UR","P","Fogo","Básico"],["111","Rotom ex","UR","P","Elétrico","Básico"],["112","Mismagius ex","UR","P","Psíquico","Estágio 1"],["113","Mega Sharpedo ex","UR","P","Sombrio","Estágio 1"],["114","Empoleon ex","UR","P","Metal","Estágio 2"],["115","Mega Lopunny ex","UR","P","Incolor","Estágio 1"],["116","Jaula de Batalha","UR","T","","Estádio"],["117","Maçarico","UR","T","","Item"],["118","Dawn","UR","T","","Apoiador"],["119","Cuspidor de Fogo","UR","T","","Apoiador"],["120","Artimanha do Funesto","UR","T","","Apoiador"],["121","Capacete Punk","UR","T","","Ferramenta"],["122","Pingente Sagrado","UR","T","","Ferramenta"],["123","Substituição","UR","T","","Item"],["124","Energia de Ignição","UR","E","","Especial"],["125","Mega Charizard X ex","SAR","P","Fogo","Estágio 2"],["126","Rotom ex","SAR","P","Elétrico","Básico"],["127","Mega Sharpedo ex","SAR","P","Sombrio","Estágio 1"],["128","Mega Lopunny ex","SAR","P","Incolor","Estágio 1"],["129","Dawn","SAR","T","","Apoiador"],["130","Mega Charizard X ex","SEC","P","Fogo","Estágio 2"]],"img":"me/me02"},{"code":"ASC","nome":"Heróis Excelsos","serie":"ME2.5","planilha":"ME02.5 Heróis Excelsos","oficial":217,"cartas":[["001","Oddish da Érica","C","P","Grama","Básico"],["002","Gloom da Érica","U","P","Grama","Estágio 1"],["003","Vileplume ex da Érica","RR","P","Grama","Estágio 2"],["004","Bellsprout da Érica","C","P","Grama","Básico"],["005","Weepinbell da Érica","U","P","Grama","Estágio 1"],["006","Victreebel da Érica","R","P","Grama","Estágio 2"],["007","Tangela da Érica","C","P","Grama","Básico"],["008","Chikorita","C","P","Grama","Básico"],["009","Bayleef","U","P","Grama","Estágio 1"],["010","Mega Meganium ex","RR","P","Grama","Estágio 2"],["011","Wurmple","C","P","Grama","Básico"],["012","Silcoon","C","P","Grama","Estágio 1"],["013","Beautifly","U","P","Grama","Estágio 2"],["014","Cascoon","C","P","Grama","Estágio 1"],["015","Dustox","U","P","Grama","Estágio 2"],["016","Budew","C","P","Grama","Básico"],["017","Grubbin","C","P","Grama","Básico"],["018","Tarountula da Equipe Rocket","C","P","Grama","Básico"],["019","Spidops da Equipe Rocket","R","P","Grama","Estágio 1"],["020","Charmander","C","P","Fogo","Básico"],["021","Charmeleon","U","P","Fogo","Estágio 1"],["022","Mega Charizard Y ex","RR","P","Fogo","Estágio 2"],["023","Slugma do Ethan","C","P","Fogo","Básico"],["024","Magcargo do Ethan","R","P","Fogo","Estágio 1"],["025","Entei","R","P","Fogo","Básico"],["026","Ho-Oh ex do Ethan","RR","P","Fogo","Básico"],["027","Numel","C","P","Fogo","Básico"],["028","Camerupt","U","P","Fogo","Estágio 1"],["029","Tepig","C","P","Fogo","Básico"],["030","Pignite","U","P","Fogo","Estágio 1"],["031","Mega Emboar ex","RR","P","Fogo","Estágio 2"],["032","Darumaka do N","C","P","Fogo","Básico"],["033","Darmanitan do N","U","P","Fogo","Estágio 1"],["034","Salandit","C","P","Fogo","Básico"],["035","Salazzle","U","P","Fogo","Estágio 1"],["036","Scorbunny","C","P","Fogo","Básico"],["037","Raboot","C","P","Fogo","Estágio 1"],["038","Cinderace ex","RR","P","Fogo","Estágio 2"],["039","Psyduck","C","P","Água","Básico"],["040","Golduck","U","P","Água","Estágio 1"],["041","Totodile","C","P","Água","Básico"],["042","Croconaw","U","P","Água","Estágio 1"],["043","Mega Feraligatr ex","RR","P","Água","Estágio 2"],["044","Sneasel","C","P","Água","Básico"],["045","Weavile","U","P","Água","Estágio 1"],["046","Snorunt","C","P","Água","Básico"],["047","Mega Froslass ex","RR","P","Água","Estágio 1"],["048","Regice ex","RR","P","Água","Básico"],["049","Vanillite do N","C","P","Água","Básico"],["050","Vanillish do N","C","P","Água","Estágio 1"],["051","Vanilluxe do N","U","P","Água","Estágio 2"],["052","Snom","C","P","Água","Básico"],["053","Frosmoth","U","P","Água","Estágio 1"],["054","Glastrier","U","P","Água","Básico"],["055","Pikachu","C","P","Elétrico","Básico"],["056","Raichu","U","P","Elétrico","Estágio 1"],["057","Pikachu ex","RR","P","Elétrico","Básico"],["058","Voltorb ex","RR","P","Elétrico","Básico"],["059","Tynamo","C","P","Elétrico","Básico"],["060","Eelektrik","U","P","Elétrico","Estágio 1"],["061","Mega Eelektross ex","RR","P","Elétrico","Estágio 2"],["062","Stunfisk","C","P","Elétrico","Básico"],["063","Helioptile","C","P","Elétrico","Básico"],["064","Heliolisk","U","P","Elétrico","Estágio 1"],["065","Charjabug","C","P","Elétrico","Estágio 1"],["066","Vikavolt","U","P","Elétrico","Estágio 2"],["067","Tapu Koko","R","P","Elétrico","Básico"],["068","Pincurchin ex do Lupo","RR","P","Elétrico","Básico"],["069","Tadbulb da Kissera","C","P","Elétrico","Básico"],["070","Bellibolt ex da Kissera","RR","P","Elétrico","Estágio 1"],["071","Wattrel da Kissera","C","P","Elétrico","Básico"],["072","Kilowattrel da Kissera","R","P","Elétrico","Estágio 1"],["073","Miraidon ex","RR","P","Elétrico","Básico"],["074","Clefairy","C","P","Psíquico","Básico"],["075","Clefable","U","P","Psíquico","Estágio 1"],["076","Clefairy ex da Lílian","RR","P","Psíquico","Básico"],["077","Exeggcute da Equipe Rocket","C","P","Psíquico","Básico"],["078","Exeggutor da Equipe Rocket","R","P","Psíquico","Estágio 1"],["079","Mewtwo ex da Equipe Rocket","RR","P","Psíquico","Básico"],["080","Togepi","C","P","Psíquico","Básico"],["081","Togetic","C","P","Psíquico","Estágio 1"],["082","Togekiss","R","P","Psíquico","Estágio 2"],["083","Marill","C","P","Psíquico","Básico"],["084","Azumarill ex","RR","P","Psíquico","Estágio 1"],["085","Misdreavus","C","P","Psíquico","Básico"],["086","Mismagius","R","P","Psíquico","Estágio 1"],["087","Ralts","C","P","Psíquico","Básico"],["088","Kirlia","C","P","Psíquico","Estágio 1"],["089","Mega Gardevoir ex","RR","P","Psíquico","Estágio 2"],["090","Shuppet","C","P","Psíquico","Básico"],["091","Banette","U","P","Psíquico","Estágio 1"],["092","Rotom","C","P","Psíquico","Básico"],["093","Swirlix","C","P","Psíquico","Básico"],["094","Slurpuff","U","P","Psíquico","Estágio 1"],["095","Phantump do Lupo","C","P","Psíquico","Básico"],["096","Trevenant do Lupo","R","P","Psíquico","Estágio 1"],["097","Mimikyu da Equipe Rocket","U","P","Psíquico","Básico"],["098","Spectrier","R","P","Psíquico","Básico"],["099","Munkidori","R","P","Psíquico","Básico"],["100","Diglett da Equipe Rocket","C","P","Lutador","Básico"],["101","Dugtrio da Equipe Rocket","U","P","Lutador","Estágio 1"],["102","Hitmontop","C","P","Lutador","Básico"],["103","Meditite","C","P","Lutador","Básico"],["104","Medicham","C","P","Lutador","Estágio 1"],["105","Lunatone","R","P","Lutador","Básico"],["106","Solrock","U","P","Lutador","Básico"],["107","Regirock ex","RR","P","Lutador","Básico"],["108","Groudon","R","P","Lutador","Básico"],["109","Gible da Cíntia","C","P","Lutador","Básico"],["110","Gabite da Cíntia","U","P","Lutador","Estágio 1"],["111","Garchomp ex da Cíntia","RR","P","Lutador","Estágio 2"],["112","Riolu","C","P","Lutador","Básico"],["113","Mega Lucario ex","RR","P","Lutador","Estágio 1"],["114","Stunfisk ex","RR","P","Lutador","Básico"],["115","Pancham","C","P","Lutador","Básico"],["116","Mega Hawlucha ex","RR","P","Lutador","Básico"],["117","Carbink","U","P","Lutador","Básico"],["118","Rolycoly","C","P","Lutador","Básico"],["119","Carkol","C","P","Lutador","Estágio 1"],["120","Coalossal","R","P","Lutador","Estágio 2"],["121","Koraidon ex","RR","P","Lutador","Básico"],["122","Okidogi","R","P","Lutador","Básico"],["123","Gastly","C","P","Sombrio","Básico"],["124","Haunter","U","P","Sombrio","Estágio 1"],["125","Mega Gengar ex","RR","P","Sombrio","Estágio 2"],["126","Murkrow da Equipe Rocket","C","P","Sombrio","Básico"],["127","Honchkrow da Equipe Rocket","R","P","Sombrio","Estágio 1"],["128","Poochyena","C","P","Sombrio","Básico"],["129","Mightyena","U","P","Sombrio","Estágio 1"],["130","Zigzagoon de Galar","C","P","Sombrio","Básico"],["131","Linoone de Galar","C","P","Sombrio","Estágio 1"],["132","Obstagoon de Galar","U","P","Sombrio","Estágio 2"],["133","Spiritomb da Cíntia","U","P","Sombrio","Básico"],["134","Scraggy","C","P","Sombrio","Básico"],["135","Mega Scrafty ex","RR","P","Sombrio","Estágio 1"],["136","Zorua do N","C","P","Sombrio","Básico"],["137","Zoroark ex do N","RR","P","Sombrio","Estágio 1"],["138","Vullaby","C","P","Sombrio","Básico"],["139","Mandibuzz ex","RR","P","Sombrio","Estágio 1"],["140","Pangoro","U","P","Sombrio","Estágio 1"],["141","Hoopa","R","P","Sombrio","Básico"],["142","Fezandipiti ex","RR","P","Sombrio","Básico"],["143","Pecharunt","R","P","Sombrio","Básico"],["144","Mawile","U","P","Metal","Básico"],["145","Registeel ex","RR","P","Metal","Básico"],["146","Pawniard","C","P","Metal","Básico"],["147","Bisharp","C","P","Metal","Estágio 1"],["148","Kingambit","R","P","Metal","Estágio 2"],["149","Togedemaru ex","RR","P","Metal","Básico"],["150","Dratini","C","P","Dragão","Básico"],["151","Dragonair","U","P","Dragão","Estágio 1"],["152","Mega Dragonite ex","RR","P","Dragão","Estágio 2"],["153","Rayquaza","R","P","Dragão","Básico"],["154","Reshiram do N","R","P","Dragão","Básico"],["155","Zekrom do N","R","P","Dragão","Básico"],["156","Noibat","C","P","Dragão","Básico"],["157","Noivern","U","P","Dragão","Estágio 1"],["158","Dreepy","C","P","Dragão","Básico"],["159","Drakloak","C","P","Dragão","Estágio 1"],["160","Dragapult ex","RR","P","Dragão","Estágio 2"],["161","Meowth da Equipe Rocket","C","P","Incolor","Básico"],["162","Kangaskhan ex da Equipe Rocket","RR","P","Incolor","Básico"],["163","Dunsparce do Lauro","C","P","Incolor","Básico"],["164","Dudunsparce ex do Lauro","RR","P","Incolor","Estágio 1"],["165","Skitty","C","P","Incolor","Básico"],["166","Delcatty","U","P","Incolor","Estágio 1"],["167","Zangoose ex","RR","P","Incolor","Básico"],["168","Starly do Lauro","C","P","Incolor","Básico"],["169","Staravia do Lauro","U","P","Incolor","Estágio 1"],["170","Staraptor do Lauro","R","P","Incolor","Estágio 2"],["171","Rotom Ventilador","C","P","Incolor","Básico"],["172","Mega Audino ex","RR","P","Incolor","Básico"],["173","Rufflet do Lauro","C","P","Incolor","Básico"],["174","Braviary do Lauro","U","P","Incolor","Estágio 1"],["175","Komala do Lauro","C","P","Incolor","Básico"],["176","Drampa","U","P","Incolor","Básico"],["177","Cramorant do Lupo","U","P","Incolor","Básico"],["178","Terapagos","R","P","Incolor","Básico"],["179","Terapagos ex","RR","P","Incolor","Básico"],["180","Traquinagem da Acerola","U","T","","Apoiador"],["181","Balão de Ar","U","T","","Ferramenta"],["182","Amor e Paz","U","T","","Apoiador"],["183","Ordem da Chefia","U","T","","Apoiador"],["184","Poffin de Colega","C","T","","Item"],["185","Canari","U","T","","Apoiador"],["186","Contra-ataque de Alcance","C","T","","Ferramenta"],["187","Gongo de Luta","U","T","","Item"],["188","Floresta da Vitalidade","U","T","","Estádio"],["189","Trompete de Vidro","C","T","","Item"],["190","Espírito de Luta da Iris","U","T","","Apoiador"],["191","Esfera de Luz","U","T","","Ferramenta"],["192","Determinação da Lílian","U","T","","Apoiador"],["193","Megassinal","C","T","","Item"],["194","Jardim Misterioso","U","T","","Estádio"],["195","PP Up do N","U","T","","Item"],["196","Maca Noturna","C","T","","Item"],["197","Mina Noturna","U","T","","Estádio"],["198","Poké Tablet","C","T","","Item"],["199","Suplemento Premium Pro","U","T","","Item"],["200","Surfista","C","T","","Apoiador"],["201","Apollo da Equipe Rocket","U","T","","Apoiador"],["202","Athena da Equipe Rocket","U","T","","Apoiador"],["203","Fábrica da Equipe Rocket","U","T","","Estádio"],["204","Giovanni da Equipe Rocket","U","T","","Apoiador"],["205","Grande Bola da Equipe Rocket","U","T","","Item"],["206","Hipnotizador da Equipe Rocket","U","T","","Ferramenta"],["207","Petrel da Equipe Rocket","U","T","","Apoiador"],["208","Próton da Equipe Rocket","U","T","","Apoiador"],["209","Transmissor da Equipe Rocket","U","T","","Item"],["210","Torre de Vigia da Equipe Rocket","U","T","","Estádio"],["211","Escama Espessa","U","T","","Ferramenta"],["212","Sucateador de Ferramentas","C","T","","Item"],["213","Ultra Bola","C","T","","Item"],["214","Urbano","U","T","","Apoiador"],["215","Garçonete","C","T","","Apoiador"],["216","Energia de Prisma","U","E","","Especial"],["217","Energia da Equipe Rocket","U","E","","Especial"],["218","Tangela da Érica","AR","P","Grama","Básico"],["219","Beautifly","AR","P","Grama","Estágio 2"],["220","Dustox","AR","P","Grama","Estágio 2"],["221","Budew","AR","P","Grama","Básico"],["222","Magcargo do Ethan","AR","P","Fogo","Estágio 1"],["223","Numel","AR","P","Fogo","Básico"],["224","Salazzle","AR","P","Fogo","Estágio 1"],["225","Scorbunny","AR","P","Fogo","Básico"],["226","Psyduck","AR","P","Água","Básico"],["227","Snorunt","AR","P","Água","Básico"],["228","Weavile","AR","P","Água","Estágio 1"],["229","Heliolisk","AR","P","Elétrico","Estágio 1"],["230","Vikavolt","AR","P","Elétrico","Estágio 2"],["231","Wattrel da Kissera","AR","P","Elétrico","Básico"],["232","Marill","AR","P","Psíquico","Básico"],["233","Misdreavus","AR","P","Psíquico","Básico"],["234","Banette","AR","P","Psíquico","Estágio 1"],["235","Togekiss","AR","P","Psíquico","Estágio 2"],["236","Slurpuff","AR","P","Psíquico","Estágio 1"],["237","Trevenant do Lupo","AR","P","Psíquico","Estágio 1"],["238","Mimikyu da Equipe Rocket","AR","P","Psíquico","Básico"],["239","Dugtrio da Equipe Rocket","AR","P","Lutador","Estágio 1"],["240","Hitmontop","AR","P","Lutador","Básico"],["241","Medicham","AR","P","Lutador","Estágio 1"],["242","Carbink","AR","P","Lutador","Básico"],["243","Mightyena","AR","P","Sombrio","Estágio 1"],["244","Spiritomb da Cíntia","AR","P","Sombrio","Básico"],["245","Obstagoon de Galar","AR","P","Sombrio","Estágio 2"],["246","Mawile","AR","P","Metal","Básico"],["247","Dreepy","AR","P","Dragão","Básico"],["248","Drakloak","AR","P","Dragão","Estágio 1"],["249","Staraptor do Lauro","AR","P","Incolor","Estágio 2"],["250","Rotom Ventilador","AR","P","Incolor","Básico"],["251","Sprigatito ex","UR","P","Grama","Básico"],["252","Stunfisk ex","UR","P","Lutador","Básico"],["253","Mega Audino ex","UR","P","Incolor","Básico"],["254","Amor e Paz","UR","T","","Apoiador"],["255","Treino de Faixa Preta","UR","T","","Apoiador"],["256","Ordem da Chefia","UR","T","","Apoiador"],["257","Canari","UR","T","","Apoiador"],["258","Cheren","UR","T","","Apoiador"],["259","Contra-ataque de Alcance","UR","T","","Ferramenta"],["260","Trompete de Vidro","UR","T","","Item"],["261","Torre de Interferência","UR","T","","Estádio"],["262","PP Up do N","UR","T","","Item"],["263","Transmissor da Equipe Rocket","UR","T","","Item"],["264","Ultra Bola","UR","T","","Item"],["265","Mega Froslass ex","UR","P","Água","Estágio 1"],["266","Mega Eelektross ex","UR","P","Elétrico","Estágio 2"],["267","Mega Diancie ex","UR","P","Psíquico","Básico"],["268","Mega Hawlucha ex","UR","P","Lutador","Básico"],["269","Mega Gengar ex","UR","P","Sombrio","Estágio 2"],["270","Mega Scrafty ex","UR","P","Sombrio","Estágio 1"],["271","Mega Dragonite ex","UR","P","Dragão","Estágio 2"],["272","Mega Meganium ex","SAR","P","Grama","Estágio 2"],["273","Mega Emboar ex","SAR","P","Fogo","Estágio 2"],["274","Mega Feraligatr ex","SAR","P","Água","Estágio 2"],["275","Mega Froslass ex","SAR","P","Água","Estágio 1"],["276","Pikachu ex","SAR","P","Elétrico","Básico"],["277","Pikachu ex","SAR","P","Elétrico","Básico"],["278","Mega Eelektross ex","SAR","P","Elétrico","Estágio 2"],["279","Bellibolt ex da Kissera","SAR","P","Elétrico","Estágio 1"],["280","Clefairy ex da Lílian","SAR","P","Psíquico","Básico"],["281","Mewtwo ex da Equipe Rocket","SAR","P","Psíquico","Básico"],["282","Mega Diancie ex","SAR","P","Psíquico","Básico"],["283","Mega Hawlucha ex","SAR","P","Lutador","Básico"],["284","Mega Gengar ex","SAR","P","Sombrio","Estágio 2"],["285","Mega Scrafty ex","SAR","P","Sombrio","Estágio 1"],["286","Zoroark ex do N","SAR","P","Sombrio","Estágio 1"],["287","Grimmsnarl ex da Marine","SAR","P","Sombrio","Estágio 2"],["288","Fezandipiti ex","SAR","P","Sombrio","Básico"],["289","Metagross ex do Steven","SAR","P","Metal","Estágio 2"],["290","Mega Dragonite ex","SAR","P","Dragão","Estágio 2"],["291","Canari","SAR","T","","Apoiador"],["292","Espírito de Luta da Iris","SAR","T","","Apoiador"],["293","Surfista","SAR","T","","Apoiador"],["294","Mega Charizard Y ex","SEC","P","Fogo","Estágio 2"],["295","Mega Dragonite ex","SEC","P","Dragão","Estágio 2"]],"img":"me/me02.5"},{"code":"JTG","nome":"Amigos de Jornada","serie":"SV09","planilha":"Amigos de Jornada (JTG)","oficial":159,"cartas":[["001","Caterpie","C","P","Grama","Básico"],["002","Metapod","C","P","Grama","Estágio 1"],["003","Butterfree","R","P","Grama","Estágio 2"],["004","Paras","C","P","Grama","Básico"],["005","Parasect","C","P","Grama","Estágio 1"],["006","Petilil","C","P","Grama","Básico"],["007","Lilligant","C","P","Grama","Estágio 1"],["008","Maractus","U","P","Grama","Básico"],["009","Karrablast","C","P","Grama","Básico"],["010","Foongus","C","P","Grama","Básico"],["011","Amoonguss ex","RR","P","Grama","Estágio 1"],["012","Shelmet","C","P","Grama","Básico"],["013","Accelgor","U","P","Grama","Estágio 1"],["014","Durant","C","P","Grama","Básico"],["015","Virizion","U","P","Grama","Básico"],["016","Sprigatito","C","P","Grama","Básico"],["017","Floragato","C","P","Grama","Estágio 1"],["018","Meowscarada","R","P","Grama","Estágio 2"],["019","Nymble","C","P","Grama","Básico"],["020","Magmar","C","P","Fogo","Básico"],["021","Magmortar","R","P","Fogo","Estágio 1"],["022","Torchic","C","P","Fogo","Básico"],["023","Combusken","U","P","Fogo","Estágio 1"],["024","Blaziken ex","RR","P","Fogo","Estágio 2"],["025","Torkoal","C","P","Fogo","Básico"],["026","Darumaka do N","C","P","Fogo","Básico"],["027","Darmanitan do N","U","P","Fogo","Estágio 1"],["028","Larvesta","C","P","Fogo","Básico"],["029","Volcarona","U","P","Fogo","Estágio 1"],["030","Reshiram ex","RR","P","Fogo","Básico"],["031","Volcanion ex","RR","P","Fogo","Básico"],["032","Articuno","U","P","Água","Básico"],["033","Remoraid","C","P","Água","Básico"],["034","Octillery","U","P","Água","Estágio 1"],["035","Lotad","C","P","Água","Básico"],["036","Lombre","C","P","Água","Estágio 1"],["037","Ludicolo","R","P","Água","Estágio 2"],["038","Wingull","C","P","Água","Básico"],["039","Pelipper","U","P","Água","Estágio 1"],["040","Wailmer","C","P","Água","Básico"],["041","Wailord","R","P","Água","Estágio 1"],["042","Regice","U","P","Água","Básico"],["043","Veluza ex","RR","P","Água","Básico"],["044","Geodude de Alola","C","P","Elétrico","Básico"],["045","Graveler de Alola","C","P","Elétrico","Estágio 1"],["046","Golem de Alola","U","P","Elétrico","Estágio 2"],["047","Voltorb da Kissera","C","P","Elétrico","Básico"],["048","Electrode da Kissera","U","P","Elétrico","Estágio 1"],["049","Joltik do N","C","P","Elétrico","Básico"],["050","Togedemaru","C","P","Elétrico","Básico"],["051","Tapu Koko ex","RR","P","Elétrico","Básico"],["052","Tadbulb da Kissera","C","P","Elétrico","Básico"],["053","Bellibolt ex da Kissera","RR","P","Elétrico","Estágio 1"],["054","Wattrel da Kissera","C","P","Elétrico","Básico"],["055","Kilowattrel da Kissera","R","P","Elétrico","Estágio 1"],["056","Clefairy ex da Lílian","RR","P","Psíquico","Básico"],["057","Marowak de Alola","U","P","Psíquico","Estágio 1"],["058","Mr. Mime","C","P","Psíquico","Básico"],["059","Shuppet","C","P","Psíquico","Básico"],["060","Banette","U","P","Psíquico","Estágio 1"],["061","Beldum","C","P","Psíquico","Básico"],["062","Metang","C","P","Psíquico","Estágio 1"],["063","Metagross","R","P","Psíquico","Estágio 2"],["064","Sigilyph do N","C","P","Psíquico","Básico"],["065","Oricorio","C","P","Psíquico","Básico"],["066","Cutiefly da Lílian","C","P","Psíquico","Básico"],["067","Ribombee da Lílian","R","P","Psíquico","Estágio 1"],["068","Comfey da Lílian","C","P","Psíquico","Básico"],["069","Mimikyu ex","RR","P","Psíquico","Básico"],["070","Dhelmise","C","P","Psíquico","Básico"],["071","Impidimp","C","P","Psíquico","Básico"],["072","Morgrem","C","P","Psíquico","Estágio 1"],["073","Grimmsnarl","U","P","Psíquico","Estágio 2"],["074","Milcery","C","P","Psíquico","Básico"],["075","Alcremie ex","RR","P","Psíquico","Estágio 1"],["076","Cubone","C","P","Lutador","Básico"],["077","Swinub","C","P","Lutador","Básico"],["078","Piloswine","C","P","Lutador","Estágio 1"],["079","Mamoswine ex","RR","P","Lutador","Estágio 2"],["080","Larvitar","C","P","Lutador","Básico"],["081","Pupitar","C","P","Lutador","Estágio 1"],["082","Regirock","R","P","Lutador","Básico"],["083","Pancham","C","P","Lutador","Básico"],["084","Rockruff","C","P","Lutador","Básico"],["085","Lycanroc","R","P","Lutador","Estágio 1"],["086","Silicobra do Lupo","C","P","Lutador","Básico"],["087","Sandaconda do Lupo","U","P","Lutador","Estágio 1"],["088","Toedscool","C","P","Lutador","Básico"],["089","Toedscruel","U","P","Lutador","Estágio 1"],["090","Klawf","U","P","Lutador","Básico"],["091","Koffing","C","P","Sombrio","Básico"],["092","Weezing","U","P","Sombrio","Estágio 1"],["093","Wooper de Paldea","C","P","Sombrio","Básico"],["094","Clodsire de Paldea ex","RR","P","Sombrio","Estágio 1"],["095","Tyranitar","R","P","Sombrio","Estágio 2"],["096","Purrloin do N","C","P","Sombrio","Básico"],["097","Zorua do N","C","P","Sombrio","Básico"],["098","Zoroark ex do N","RR","P","Sombrio","Estágio 1"],["099","Pangoro","U","P","Sombrio","Estágio 1"],["100","Lokix","U","P","Sombrio","Estágio 1"],["101","Bombirdier","C","P","Sombrio","Básico"],["102","Escavalier","U","P","Metal","Estágio 1"],["103","Klink do N","C","P","Metal","Básico"],["104","Klang do N","C","P","Metal","Estágio 1"],["105","Klinklang do N","U","P","Metal","Estágio 2"],["106","Stunfisk de Galar","C","P","Metal","Básico"],["107","Magearna","R","P","Metal","Básico"],["108","Corviknight do Lupo","U","P","Metal","Estágio 2"],["109","Cufant","C","P","Metal","Básico"],["110","Copperajah","U","P","Metal","Estágio 1"],["111","Zacian ex do Lupo","RR","P","Metal","Básico"],["112","Bagon","C","P","Dragão","Básico"],["113","Shelgon","C","P","Dragão","Estágio 1"],["114","Salamence ex","RR","P","Dragão","Estágio 2"],["115","Druddigon","C","P","Dragão","Básico"],["116","Reshiram do N","R","P","Dragão","Básico"],["117","Snorlax do Lupo","R","P","Incolor","Básico"],["118","Sentret","C","P","Incolor","Básico"],["119","Furret","C","P","Incolor","Estágio 1"],["120","Dunsparce","C","P","Incolor","Básico"],["121","Dudunsparce ex","RR","P","Incolor","Estágio 1"],["122","Kecleon","C","P","Incolor","Básico"],["123","Tropius","C","P","Incolor","Básico"],["124","Audino","C","P","Incolor","Básico"],["125","Minccino","C","P","Incolor","Básico"],["126","Cinccino","U","P","Incolor","Estágio 1"],["127","Noibat","C","P","Incolor","Básico"],["128","Noivern","R","P","Incolor","Estágio 1"],["129","Komala","C","P","Incolor","Básico"],["130","Drampa","C","P","Incolor","Básico"],["131","Skwovet","C","P","Incolor","Básico"],["132","Greedent","U","P","Incolor","Estágio 1"],["133","Rookidee do Lupo","C","P","Incolor","Básico"],["134","Corvisquire do Lupo","C","P","Incolor","Estágio 1"],["135","Wooloo do Lupo","C","P","Incolor","Básico"],["136","Dubwool do Lupo","R","P","Incolor","Estágio 1"],["137","Cramorant","C","P","Incolor","Básico"],["138","Cramorant do Lupo","U","P","Incolor","Básico"],["139","Lechonk","C","P","Incolor","Básico"],["140","Oinkologne","U","P","Incolor","Estágio 1"],["141","Squawkabilly","C","P","Incolor","Básico"],["142","Abílio e Onara","C","T","","Apoiador"],["143","Treino de Faixa Preta","C","T","","Apoiador"],["144","Treino de Faixa Preta","C","T","","Apoiador"],["145","Treino de Faixa Preta","C","T","","Apoiador"],["146","Busca do Brock","U","T","","Apoiador"],["147","Bolsa do Lupo","U","T","","Item"],["148","Faixa da Escolha do Lupo","U","T","","Ferramenta"],["149","Espírito de Luta da Iris","U","T","","Apoiador"],["150","Levincia","U","T","","Estádio"],["151","Pérola da Lílian","U","T","","Ferramenta"],["152","Castelo do N","U","T","","Estádio"],["153","PP Up do N","U","T","","Item"],["154","Postwick","U","T","","Estádio"],["155","Pesquisa de Professores","C","T","","Apoiador"],["156","Ingresso Resgatável","U","T","","Item"],["157","Baderneiro","U","T","","Apoiador"],["158","Superpoção","U","T","","Item"],["159","Energia Espinhosa","U","E","","Especial"],["160","Maractus","AR","P","Grama","Básico"],["161","Articuno","AR","P","Água","Básico"],["162","Wailord","AR","P","Água","Estágio 1"],["163","Kilowattrel da Kissera","AR","P","Elétrico","Estágio 1"],["164","Ribombee da Lílian","AR","P","Psíquico","Estágio 1"],["165","Swinub","AR","P","Lutador","Básico"],["166","Lycanroc","AR","P","Lutador","Estágio 1"],["167","Reshiram do N","AR","P","Dragão","Básico"],["168","Furret","AR","P","Incolor","Estágio 1"],["169","Noibat","AR","P","Incolor","Básico"],["170","Wooloo do Lupo","AR","P","Incolor","Básico"],["171","Volcanion ex","UR","P","Fogo","Básico"],["172","Bellibolt ex da Kissera","UR","P","Elétrico","Estágio 1"],["173","Clefairy ex da Lílian","UR","P","Psíquico","Básico"],["174","Mamoswine ex","UR","P","Lutador","Estágio 2"],["175","Zoroark ex do N","UR","P","Sombrio","Estágio 1"],["176","Zacian ex do Lupo","UR","P","Metal","Básico"],["177","Salamence ex","UR","P","Dragão","Estágio 2"],["178","Dudunsparce ex","UR","P","Incolor","Estágio 1"],["179","Busca do Brock","UR","T","","Apoiador"],["180","Espírito de Luta da Iris","UR","T","","Apoiador"],["181","Baderneiro","UR","T","","Apoiador"],["182","Volcanion ex","SAR","P","Fogo","Básico"],["183","Bellibolt ex da Kissera","SAR","P","Elétrico","Estágio 1"],["184","Clefairy ex da Lílian","SAR","P","Psíquico","Básico"],["185","Zoroark ex do N","SAR","P","Sombrio","Estágio 1"],["186","Zacian ex do Lupo","SAR","P","Metal","Básico"],["187","Salamence ex","SAR","P","Dragão","Estágio 2"],["188","Bellibolt ex da Kissera","SEC","P","Elétrico","Estágio 1"],["189","Zoroark ex do N","SEC","P","Sombrio","Estágio 1"],["190","Energia Espinhosa","SEC","E","","Especial"]],"img":"sv/sv09"},{"code":"MEE","nome":"Megaevolução Energia","serie":"ME","planilha":"Megaevolução Energia (MEE)","oficial":8,"cartas":[["001","Energia de Grama","?","E","","Básica"],["002","Energia de Fogo","?","E","","Básica"],["003","Energia de Água","?","E","","Básica"],["004","Energia de Raios","?","E","","Básica"],["005","Energia Psíquica","?","E","","Básica"],["006","Energia de Luta","?","E","","Básica"],["007","Energia de Escuridão","?","E","","Básica"],["008","Energia de Metal","?","E","","Básica"]],"img":null,"imgL":true},{"code":"MEP","nome":"MEP Black Star Promos","serie":"ME","planilha":"Mega Evolution Promos (MEP)","oficial":88,"cartas":[["001","Meganium","?","P","Grama","Estágio 2"],["002","Inteleon","?","P","Água","Estágio 2"],["003","Alakazam","?","P","Psíquico","Estágio 2"],["004","Lunatone","?","P","Lutador","Básico"],["005","Drifloon","?","P","Psíquico","Básico"],["006","Drifblim","?","P","Psíquico","Estágio 1"],["007","Psyduck","?","P","Água","Básico"],["008","Golduck","?","P","Água","Estágio 1"],["009","Alakazam","?","P","Psíquico","Estágio 2"],["010","Riolu","?","P","Lutador","Básico"],["011","Mega Latias ex","?","P","Dragão","Básico"],["012","Mega Lucario ex","?","P","Lutador","Estágio 1"],["013","Mega Venusaur ex","?","P","Grama","Estágio 2"],["014","Ceruledge","?","P","Fogo","Estágio 1"],["015","Zacian","?","P","Psíquico","Básico"],["016","Flygon","?","P","Lutador","Estágio 2"],["017","Toxtricity","?","P","Sombrio","Estágio 1"],["018","Cottonee","?","P","Psíquico","Básico"],["019","Whimsicott","?","P","Psíquico","Estágio 1"],["020","Sneasel","?","P","Sombrio","Básico"],["021","Weavile","?","P","Sombrio","Estágio 1"],["022","Charcadet","?","P","Fogo","Básico"],["023","Mega Charizard X ex","?","P","Fogo","Estágio 2"],["024","Oricorio ex","?","P","Fogo","Básico"],["025","Mega Kangaskhan ex","?","P","Incolor","Básico"],["026","Meloetta","?","P","Psíquico","Básico"],["027","Haunter","?","P","Sombrio","Estágio 1"],["028","Fanfarra de Celebração","?","T","","Estádio"],["029","Mega Charizard X ex","?","P","Fogo","Estágio 2"],["030","Mega Charizard Y ex","?","P","Fogo","Estágio 2"],["031","Zekrom do N","?","P","Dragão","Básico"],["032","Mega Gardevoir ex","?","P","Psíquico","Estágio 2"],["033","Mega Lucario ex","?","P","Lutador","Estágio 1"],["034","Mega Meganium ex","?","P","Grama","Estágio 2"],["035","Mega Emboar ex","?","P","Fogo","Estágio 2"],["036","Mega Feraligatr ex","?","P","Água","Estágio 2"],["037","Bulbasaur","?","P","Grama","Básico"],["038","Charmander","?","P","Fogo","Básico"],["039","Squirtle","?","P","Água","Básico"],["040","Turtwig","?","P","Grama","Básico"],["041","Chimchar","?","P","Fogo","Básico"],["042","Piplup","?","P","Água","Básico"],["043","Rowlet","?","P","Grama","Básico"],["044","Litten","?","P","Fogo","Básico"],["045","Popplio","?","P","Água","Básico"],["046","Chikorita","?","P","Grama","Básico"],["047","Cyndaquil","?","P","Fogo","Básico"],["048","Totodile","?","P","Água","Básico"],["049","Snivy","?","P","Grama","Básico"],["050","Tepig","?","P","Fogo","Básico"],["051","Oshawott","?","P","Água","Básico"],["052","Grookey","?","P","Grama","Básico"],["053","Scorbunny","?","P","Fogo","Básico"],["054","Sobble","?","P","Água","Básico"],["055","Treecko","?","?","",""],["056","Torchic","?","?","",""],["057","Mudkip","?","?","",""],["058","Chespin","?","?","",""],["059","Fennekin","?","?","",""],["060","Froakie","?","?","",""],["061","Sprigatito","?","?","",""],["062","Fuecoco","?","?","",""],["063","Quaxly","?","?","",""],["064","Serperior","?","P","Grama","Estágio 2"],["065","Barbaracle","?","P","Lutador","Estágio 1"],["066","Tyrantrum","?","P","Lutador","Estágio 2"],["067","Doublade","?","P","Metal","Estágio 1"],["068","Makuhita","?","P","Lutador","Básico"],["069","Chikorita","?","P","Grama","Básico"],["070","Tyrunt","?","P","Lutador","Estágio 1"],["071","Mega Zygarde ex","?","P","Lutador","Básico"],["072","Mega Clefable ex","?","P","Psíquico","Estágio 1"],["073","Mega Gengar ex","?","P","Sombrio","Estágio 2"],["074","Delphox","?","P","Fogo","Estágio 2"],["075","Ampharos","?","P","Elétrico","Estágio 2"],["076","Crobat","?","P","Sombrio","Estágio 2"],["077","Goodra","?","P","Dragão","Estágio 2"],["078","Toxel","?","P","Sombrio","Básico"],["079","Charmeleon","?","P","Fogo","Estágio 1"],["080","Fennekin","?","P","Fogo","Básico"],["081","Mega Greninja ex","?","P","Água","Estágio 2"],["082","Miraidon","?","P","Elétrico","Básico"],["083","Slowbro","?","P","Psíquico","Estágio 1"],["084","Dhelmise","?","P","Psíquico","Básico"],["085","Bastiodon","?","P","Metal","Estágio 2"],["086","Slowpoke","?","P","Psíquico","Básico"],["087","Binacle","?","P","Lutador","Básico"],["088","Zarude","?","P","Sombrio","Básico"]],"img":null,"imgL":true,"semImg":["055","056","057","058","059","060","061","062","063"]}];
+const PLAN = {};
+
+const CORES = {"🔥 Coleção Charmander":"--fogo","🔥⚡ Charmander & Pikachu":"--eletrico","⭐ Lendários":"--lendario","🎯 Master Set — Caos Ascendente":"--master","✨ Raras & Hits":"--gold","★ Iniciais & Ícones":"--gold","Fogo":"--fogo","Água":"--agua","Grama":"--grama","Elétrico":"--eletrico",
+"Psíquico":"--psiquico","Lutador":"--lutador","Sombrio":"--sombrio","Metal":"--metal",
+"Incolor":"--incolor","Dragão":"--dragao","Treinadores e Energias":"--trein","Outros":"--outros"};
+const cor = t => `var(${CORES[t]||"--outros"})`;
+const norm = s => (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const esc = s => String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const ESTAGIO_ABREV = {"Básico":"Básico","Estágio 1":"Est. 1","Estágio 2":"Est. 2","Mega":"Mega"};
+let pendentes = [], conseguidos = new Set(), idxPend = [];
+let _lastId = 0;
+const novoId = ()=>{ let t = Date.now(); if(t<=_lastId) t = _lastId+1; return _lastId = t; };
+
+/* ------- header + progresso no topo ------- */
+const totFich = DATA.paginas.reduce((a,p)=>a+p.slots.filter(s=>s.t==="carta").length,0);
+const totTop = DATA.toploader.reduce((a,c)=>a+c.qtd,0);
+const totFalta = DATA.paginas.reduce((a,p)=>a+p.slots.filter(s=>s.t==="falta").length,0);
+$("subheader").textContent =
+  `${totFich} bolsos preenchidos · ${totFalta} aguardando evolução · ${totTop} no toploader ★ · ${DATA.repTotal} na caixa de repetidas`;
+
+const ehMaster = p => p.secao.includes("Master Set");
+const mTot = {c:0,f:0};
+DATA.paginas.filter(ehMaster).forEach(p=>p.slots.forEach(s=>{ if(s.t==="carta")mTot.c++; else if(s.t==="falta")mTot.f++; }));
+function renderProgresso(){
+  const okGeral = pendentes.filter(p=>p.kind==="consegui").length;
+  const okMaster = pendentes.filter(p=>p.kind==="consegui" && (p.fam||"").includes("Master Set")).length;
+  const tot = totFich+totFalta, mt = mTot.c+mTot.f;
+  const linha = (rot, c, extra, t, cls) => `
+    <div class="prow ${cls}">
+      <span class="plab">${rot}</span>
+      <div class="ptrack"><i style="width:${(c/t*100).toFixed(1)}%"></i>${extra?`<i class="extra" style="width:${(extra/t*100).toFixed(1)}%"></i>`:""}</div>
+      <span class="pval">${c}${extra?`<b>+${extra}</b>`:""}/${t}</span>
+    </div>`;
+  $("progresso").innerHTML =
+    linha("Coleção", totFich, okGeral, tot, "") +
+    linha("🎯 Master Set", mTot.c, okMaster, mt, "master");
+}
+
+/* ------- navegação entre views ------- */
+function mostrarView(v){
+  document.querySelectorAll("nav button").forEach(x=>{
+    const on = x.dataset.v===v;
+    x.classList.toggle("on",on);
+    if(on) x.setAttribute("aria-current","page"); else x.removeAttribute("aria-current");
+  });
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
+  $("v-"+v).classList.add("active");
+  window.scrollTo({top:0});
+  if(v==="buscar") setTimeout(()=>$("q").focus(),120);
+}
+document.querySelectorAll("nav button").forEach(b=>{ b.onclick = ()=>mostrarView(b.dataset.v); });
+
+/* ------- fichário: DOM construído uma vez + carrossel com swipe ------- */
+let filtroTipo = "Todos";
+const tiposPresentes = ["Todos", ...new Set(DATA.paginas.map(p=>p.secao))];
+const chipsBox = $("chips-tipo");
+tiposPresentes.forEach(t=>{
+  const b = document.createElement("button");
+  b.className = "chip"+(t===filtroTipo?" on":"");
+  b.dataset.t = t;
+  b.style.setProperty("--chipc", t==="Todos"?"var(--gold)":cor(t));
+  b.innerHTML = (t==="Todos"?"":`<span class="dot"></span>`)+esc(t);
+  b.onclick = ()=>setFiltro(t);
+  chipsBox.appendChild(b);
+});
+function setFiltro(t){
+  filtroTipo = t;
+  chipsBox.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.t===t));
+  aplicarFiltro(true);
+}
+function slotHTML(s){
+  if(s.t==="carta"){
+    const est = ESTAGIO_ABREV[s.estagio]||s.cat||"";
+    const sub = s.rep? `${est}${est?" · ":""}+${s.rep} repetida${s.rep>1?"s":""}` : est;
+    return `<div class="slot"><span class="tag">${esc(s.abrev||"?")}</span><div class="nome">${esc(s.nome)}</div><div class="est">${esc(sub)}</div></div>`;
+  }
+  if(s.t==="falta"){
+    return `<div class="slot falta" role="button" tabindex="0" aria-pressed="false" data-falta="${esc(s.nome)}" data-fam="${esc(s.fam||"")}"><span class="q">?</span><div class="nome">esperando<br><b>${esc(s.nome)}</b></div></div>`;
+  }
+  return `<div class="slot vazio"><div class="nome">livre</div></div>`;
+}
+const listaBox = $("lista-paginas");
+const pageEls = new Map();
+let visPages = [], curIdx = 0;
+const rotPag = p => p.ate? `P.${p.n}–${p.ate}` : `P.${p.n}`;
+function buildPaginas(){
+  const frag = document.createDocumentFragment();
+  DATA.paginas.forEach(p=>{
+    const el = document.createElement("article");
+    el.className = "pagina"; el.id = "pag-"+p.n; el.dataset.n = p.n;
+    el.style.setProperty("--tc", cor(p.secao));
+    const faltas = p.slots.filter(s=>s.t==="falta").length;
+    let corpo, meta;
+    if(p.kind==="reserva"){
+      const npg = p.ate? p.ate-p.n+1 : 1;
+      let oque = `famílias novas de <b>${esc(p.secao)}</b>`;
+      if(p.secao.includes("Charmander & Pikachu")) oque = "<b>Charmanders e Pikachus</b> extras (pode misturar coleções)";
+      else if(p.secao.includes("Raras & Hits")) oque = "<b>as cartas mais raras</b> da coleção";
+      else if(p.secao==="Reserva geral") oque = "o que vier";
+      corpo = `<div class="reservapg">◻ ${npg>1? npg+" páginas reserva":"Página reserva"}<br><b>Deixar vazias</b> para ${oque}</div>`;
+      meta = (npg*9)+" bolsos livres";
+    }else{
+      corpo = `<div class="grade">${p.slots.map(slotHTML).join("")}</div>`;
+      meta = faltas? faltas+" aguardando" : "linhas completas ✓";
+    }
+    el.innerHTML = `<div class="head"><span class="num">${rotPag(p)}</span><span class="sec">${esc(p.secao)}</span>
+      <span class="meta">${meta}</span></div>${corpo}`;
+    frag.appendChild(el);
+    pageEls.set(p.n, el);
+  });
+  listaBox.appendChild(frag);
+}
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(!en.isIntersecting) return;
+    const i = visPages.findIndex(p=>p.n===+en.target.dataset.n);
+    if(i>=0){ curIdx = i; atualizarPagerBar(); }
+  });
+},{root:listaBox, threshold:.6});
+function aplicarFiltro(pular){
+  visPages = [];
+  DATA.paginas.forEach(p=>{
+    const mostrar = filtroTipo==="Todos" || p.secao===filtroTipo;
+    pageEls.get(p.n).hidden = !mostrar;
+    if(mostrar) visPages.push(p);
+  });
+  if(pular) irParaIdx(0,false);
+  else { curIdx = Math.min(curIdx, Math.max(0,visPages.length-1)); atualizarPagerBar(); }
+}
+function irParaIdx(i,suave){
+  if(!visPages.length) return;
+  curIdx = Math.max(0, Math.min(visPages.length-1, i));
+  const el = pageEls.get(visPages[curIdx].n);
+  const left = listaBox.scrollLeft + el.getBoundingClientRect().left - listaBox.getBoundingClientRect().left;
+  // sempre instantâneo: smooth programático briga com o scroll-snap mandatory e é cancelado no meio
+  listaBox.scrollTo({left, behavior:"auto"});
+  atualizarPagerBar();
+}
+function atualizarPagerBar(){
+  const p = visPages[curIdx]; if(!p) return;
+  $("pg-num").textContent = rotPag(p);
+  $("pg-sec").textContent = p.secao;
+  $("pg-idx").textContent = `${curIdx+1}/${visPages.length}`;
+  $("pg-cur").style.setProperty("--tc", cor(p.secao));
+  $("pg-prev").disabled = curIdx===0;
+  $("pg-next").disabled = curIdx===visPages.length-1;
+}
+$("pg-prev").onclick = ()=>irParaIdx(curIdx-1,true);
+$("pg-next").onclick = ()=>irParaIdx(curIdx+1,true);
+function irParaPagina(n){
+  mostrarView("fichario");
+  const achar = ()=>visPages.findIndex(p=>p.n===n || (p.ate && n>=p.n && n<=p.ate));
+  let i = achar();
+  if(i<0){
+    filtroTipo = "Todos";
+    chipsBox.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.t==="Todos"));
+    aplicarFiltro(false);
+    i = achar();
+  }
+  if(i>=0) requestAnimationFrame(()=>irParaIdx(i,false));
+}
+document.addEventListener("keydown", e=>{
+  if(e.key==="Escape" && !selsheet.hidden){ fecharSeletor(); return; }
+  const tag = (document.activeElement||{}).tagName;
+  if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA") return;
+  if(!$("v-fichario").classList.contains("active") || !selsheet.hidden) return;
+  if(e.key==="ArrowLeft") irParaIdx(curIdx-1,true);
+  if(e.key==="ArrowRight") irParaIdx(curIdx+1,true);
+});
+
+/* ------- seletor rápido de página (P.1–78) ------- */
+const selsheet = $("selsheet");
+let selMontado = false;
+function buildSeletor(){
+  const grupos = [];
+  DATA.paginas.forEach(p=>{
+    const g = grupos[grupos.length-1];
+    if(!g || g.secao!==p.secao) grupos.push({secao:p.secao, pags:[p]});
+    else g.pags.push(p);
+  });
+  $("selsheet-body").innerHTML =
+    `<div class="sheethead"><h3>Ir para página</h3><button class="sclose" id="sel-close" aria-label="Fechar seletor">✕</button></div>`+
+    grupos.map(gr=>{
+      let c=0,f=0;
+      gr.pags.forEach(p=>p.slots.forEach(s=>{ if(s.t==="carta")c++; else if(s.t==="falta")f++; }));
+      const prog = (c+f)? `${c}/${c+f}` : "livre";
+      return `<div class="ssec" style="--tc:${cor(gr.secao)}">
+        <div class="ssechead"><span class="sdot"></span><span class="snome">${esc(gr.secao)}</span><span class="sprog">${prog}</span></div>
+        <div class="spags">${gr.pags.map(p=>{
+          const faltas = p.slots.filter(s=>s.t==="falta").length;
+          const sub = p.kind==="reserva" ? "livre" : (faltas? faltas+(faltas>1?" metas":" meta") : "✓");
+          return `<button class="spag" data-pg="${p.n}">${rotPag(p)}<small>${sub}</small></button>`;
+        }).join("")}</div>
+      </div>`;
+    }).join("");
+}
+function abrirSeletor(){
+  if(!selMontado){ buildSeletor(); selMontado = true; }
+  selsheet.querySelectorAll(".spag").forEach(b=>b.classList.toggle("cur", +b.dataset.pg===(visPages[curIdx]||{}).n));
+  selsheet.hidden = false;
+  document.body.classList.add("noscroll");
+  const cur = selsheet.querySelector(".spag.cur");
+  if(cur) cur.scrollIntoView({block:"center"});
+}
+function fecharSeletor(){
+  selsheet.hidden = true;
+  document.body.classList.remove("noscroll");
+  $("pg-cur").focus({preventScroll:true});
+}
+$("pg-cur").onclick = abrirSeletor;
+selsheet.addEventListener("click", e=>{
+  const pg = e.target.closest(".spag");
+  if(pg){ fecharSeletor(); irParaPagina(+pg.dataset.pg); return; }
+  if(e.target===selsheet || e.target.closest("#sel-close")) fecharSeletor();
+});
+
+/* ------- busca ------- */
+const idx = [];
+DATA.cartas.forEach(c=>idx.push({k:"pokemon", nome:c.nome, det:`versão ${c.abrev} no fichário${c.repetidas?` · +${c.repetidas} na caixa de repetidas`:""} · família ${c.familia}`, tipo:c.tipo, pags:c.paginas}));
+DATA.treinadores.forEach(t=>idx.push({k:"trein", nome:t.nome, det:`${t.categoria||""}${t.repetidas?` · +${t.repetidas} na caixa de repetidas`:""}`, tipo:"Treinadores e Energias", pags:t.paginas}));
+DATA.toploader.forEach(t=>idx.push({k:"top", nome:t.nome, det:`${t.qtd}× · ${t.acab||""} · ${t.set||""}`, tipo:t.tipo, pags:[]}));
+idx.forEach(i=>i.n2 = norm(i.nome));
+function fmtPags(pags){
+  if(!pags||!pags.length) return null;
+  const u=[...new Set(pags)].sort((a,b)=>a-b);
+  return u.length===1?`P.${u[0]}`:`P.${u[0]}–${u[u.length-1]}`;
+}
+const HINT_BUSCA = `<div class="hint">Digite pra descobrir em qual página do fichário a carta mora — ou se ela está no toploader.</div>`;
+let buscaT = null;
+$("q").addEventListener("input", e=>{
+  clearTimeout(buscaT);
+  buscaT = setTimeout(()=>runBusca(e.target.value), 120);
+});
+function runBusca(raw){
+  const q = norm(raw.trim());
+  const box = $("resultados");
+  if(q.length<2){ box.innerHTML = HINT_BUSCA; return; }
+  const hits = idx.concat(idxPend).filter(i=>i.n2.includes(q)).slice(0,30);
+  if(!hits.length){ box.innerHTML = `<div class="hint">Nenhuma carta com esse nome na coleção — ainda! 👀</div>`; return; }
+  box.innerHTML = hits.map(h=>{
+    const loc = h.k==="top" ? "Toploader" : (fmtPags(h.pags)||"—");
+    const bc = h.k==="top" ? "var(--gold)" : cor(h.tipo);
+    return `<div class="result" role="button" tabindex="0" data-pag="${h.k!=='top'&&h.pags&&h.pags.length?h.pags[0]:''}">
+      <div class="info"><div class="rnome">${esc(h.nome)}</div><div class="rdet">${esc(h.det)}</div></div>
+      <div class="badge" style="--bc:${bc}">${loc}${h.k==="top"?"<br><span style='font-weight:500;font-size:10px'>fora do fichário</span>":""}</div>
+    </div>`;
+  }).join("");
+}
+$("resultados").addEventListener("click", e=>{
+  const r = e.target.closest(".result");
+  if(r && r.dataset.pag) irParaPagina(+r.dataset.pag);
+});
+$("resultados").addEventListener("keydown", e=>{
+  if(e.key!=="Enter" && e.key!==" ") return;
+  const r = e.target.closest(".result");
+  if(r && r.dataset.pag){ e.preventDefault(); irParaPagina(+r.dataset.pag); }
+});
+
+/* ------- famílias ------- */
+let filtroFam = "todas";
+document.querySelectorAll("#chips-fam .chip").forEach(b=>{
+  b.onclick=()=>{filtroFam=b.dataset.f;
+    document.querySelectorAll("#chips-fam .chip").forEach(x=>x.classList.toggle("on",x===b));
+    renderFamilias();};
+});
+function renderFamilias(){
+  const box = $("lista-familias");
+  const fams = DATA.familias
+    .filter(f=>f.unicos>0||f.toploader>0||f.faltantes.length>0)
+    .filter(f=>filtroFam==="todas"||(filtroFam==="completas")===f.completa)
+    .sort((a,b)=> (b.unicos+b.toploader)-(a.unicos+a.toploader) || a.nome.localeCompare(b.nome));
+  box.innerHTML = fams.map(f=>{
+    const membros = f.esperados.map(e=>{
+      const tem = !f.faltantes.includes(e);
+      return `<span class="membro ${tem?"":"falta"}">${esc(tem?e:e+" ?")}</span>`;
+    }).join("");
+    const pg = fmtPags(f.paginas);
+    return `<div class="fam" style="--tc:${cor(f.tipo)}">
+      <div class="top"><span class="fdot"></span><span class="fnome">${esc(f.nome)}</span>
+        <span class="fmeta">${f.unicos} no fichário${pg?`<br>${pg}`:""}</span></div>
+      <div class="membros">${membros}</div>
+      <div class="rodape">
+        ${f.completa?`<span class="ok">✓ linha completa</span>`:`<span>falta: ${esc(f.faltantes.join(", "))}</span>`}
+        ${f.repetidas?`<span>${f.repetidas} na caixa</span>`:""}
+        ${f.toploader?`<span class="top-ind">★ ${f.toploader} no toploader</span>`:""}
+      </div>
+    </div>`;
+  }).join("") || `<div class="hint">Nada por aqui com esse filtro.</div>`;
+}
+renderFamilias();
+
+/* ------- stats ------- */
+(function(){
+  const completas = DATA.familias.filter(f=>(f.unicos>0||f.toploader>0)&&f.completa).length;
+  const totalFams = DATA.familias.filter(f=>f.unicos>0||f.toploader>0).length;
+  $("stats-cards").innerHTML = [
+    [totFich,"bolsos preenchidos"],[`${completas}/${totalFams}`,"famílias completas"],
+    [DATA.repTotal,"na caixa de repetidas"],[totTop,"no toploader ★"],
+  ].map(([v,l])=>`<div class="stat"><div class="big">${v}</div><div class="lab">${l}</div></div>`).join("");
+
+  const porTipo = {};
+  DATA.cartas.forEach(c=>{if(c.tipo)porTipo[c.tipo]=(porTipo[c.tipo]||0)+1;});
+  const valores = Object.values(porTipo);
+  const maxT = valores.length? Math.max(...valores) : 1;
+  $("stats-tipos").innerHTML =
+    Object.entries(porTipo).sort((a,b)=>b[1]-a[1]).map(([t,v])=>
+      `<div class="barrow" style="--tc:${cor(t)}"><span class="blab">${esc(t)}</span>
+       <div class="btrack"><div class="bfill" style="width:${v/maxT*100}%"></div></div>
+       <span class="bval">${v} · ${Math.round(v/DATA.cartas.length*100)}%</span></div>`).join("");
+
+  const quase = DATA.familias.filter(f=>f.unicos>0 && f.faltantes.length===1)
+    .sort((a,b)=>b.unicos-a.unicos);
+  $("stats-quase").innerHTML = quase.length? quase.map(f=>
+    `<div class="barrow" style="--tc:${cor(f.tipo)}"><span class="blab" style="flex-basis:108px">${esc(f.nome)}</span>
+     <div style="flex:1;font-size:12.5px;color:var(--muted)">falta <b style="color:var(--text)">${esc(f.faltantes[0])}</b></div>
+     <span class="bval">${fmtPags(f.paginas)||""}</span></div>`).join("")
+    : `<div class="hint">Nenhuma família a 1 carta de fechar.</div>`;
+
+  const NOMES_AB = {H:"Foil",RH:"Reverse Foil",CH:"Foil Cosmos",PR:"Promo",N:"Normal","?":"Não informado"};
+  const porAcab = {};
+  DATA.cartas.forEach(c=>{const a=NOMES_AB[c.abrev]||c.abrev;porAcab[a]=(porAcab[a]||0)+1;});
+  $("stats-acab").innerHTML =
+    `<div class="membros">`+Object.entries(porAcab).sort((a,b)=>b[1]-a[1]).map(([a,v])=>
+      `<span class="membro" style="--tc:var(--gold)">${esc(a)} · ${v}</span>`).join("")+`</div>`;
+})();
+
+/* ------- autocomplete do cadastro (nomes do DATA) ------- */
+const acMap = new Map();
+function acAdd(nome, info){ const k = norm(nome); if(k && !acMap.has(k)) acMap.set(k, Object.assign({nome, n2:k}, info)); }
+DATA.cartas.forEach(c=>acAdd(c.nome,{linha:c.familia, tipo:c.tipo, estagio:c.estagio}));
+DATA.treinadores.forEach(t=>acAdd(t.nome,{estagio:"Treinador/Energia"}));
+DATA.toploader.forEach(t=>acAdd(t.nome,{linha:t.familia, tipo:t.tipo}));
+DATA.familias.forEach(f=>f.esperados.forEach(e=>acAdd(e,{linha:f.nome, tipo:f.tipo})));
+SETS.forEach(s=>s.cartas.forEach(c=>acAdd(c[1], c[3]==="P" ? {tipo:c[4]||undefined, estagio:c[5]||undefined} : {estagio:"Treinador/Energia"})));
+const acLista = [...acMap.values()];
+function acScore(qn, n2){
+  if(n2===qn) return 4;
+  if(n2.startsWith(qn)) return 3;
+  if(n2.split(/[^a-z0-9]+/).some(w=>w.startsWith(qn))) return 2;
+  if(n2.includes(qn)) return 1;
+  return 0;
+}
+let acT = null;
+$("c-nome").addEventListener("input", e=>{
+  clearTimeout(acT);
+  acT = setTimeout(()=>{
+    const qn = norm(e.target.value.trim());
+    const box = $("c-sug");
+    if(qn.length<2){ box.innerHTML=""; return; }
+    const top = acLista
+      .map(o=>[acScore(qn,o.n2),o]).filter(x=>x[0]>0)
+      .sort((a,b)=>b[0]-a[0]||a[1].nome.localeCompare(b[1].nome))
+      .slice(0,6);
+    if(top.length===1 && top[0][1].n2===qn){ box.innerHTML=""; return; }
+    box.innerHTML = top.map(([,o])=>`<button type="button" data-k="${esc(o.n2)}">${esc(o.nome)}</button>`).join("");
+  },100);
+});
+$("c-sug").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const o = acMap.get(b.dataset.k); if(!o) return;
+  $("c-nome").value = o.nome;
+  $("c-linha").value = (o.linha && o.linha!==o.nome) ? o.linha : "";
+  if(o.tipo){ const sel=$("c-tipo"); if([...sel.options].some(op=>op.value===o.tipo)) sel.value = o.tipo; }
+  if(o.estagio){ const se=$("c-estagio"); if([...se.options].some(op=>op.value===o.estagio)) se.value = o.estagio; }
+  $("c-sug").innerHTML = "";
+});
+
+/* ------- pendências (cadastro + metas conseguidas) ------- */
+const store = {
+  _m:{},
+  async get(k){
+    if(window.storage){ try{const r=await window.storage.get(k); return r?JSON.parse(r.value):null;}catch(e){return null;} }
+    try{const v=localStorage.getItem(k); return v?JSON.parse(v):null;}catch(e){return store._m[k]??null;}
+  },
+  async set(k,v){
+    const s=JSON.stringify(v);
+    if(window.storage){ try{await window.storage.set(k,s); return;}catch(e){} }
+    try{localStorage.setItem(k,s); return;}catch(e){} store._m[k]=v;
+  }
+};
+const HINT_PEND = `<div class="hint">Nada pendente. Tudo que você ajustar em 🃏 Coleções (e as metas ✓ do fichário) aparece nesta fila — daí é só baixar o arquivo e rodar <b>python3 sincronizar.py</b> na pasta do fichário, que ele aplica direto no Excel.</div>`;
+function syncFaltaSlots(){
+  listaBox.querySelectorAll(".slot.falta").forEach(el=>{
+    const on = conseguidos.has(el.dataset.falta+"|"+el.dataset.fam);
+    if(el.classList.contains("ok")===on) return;
+    el.classList.toggle("ok",on);
+    el.setAttribute("aria-pressed",on);
+    el.querySelector(".q").textContent = on?"✓":"?";
+    el.querySelector(".nome").childNodes[0].textContent = on?"consegui!":"esperando";
+  });
+}
+function rebuildPend(){
+  conseguidos = new Set(pendentes.filter(p=>p.kind==="consegui").map(p=>p.nome+"|"+(p.fam||"")));
+  idxPend = pendentes.filter(p=>p.kind==="nova").map(p=>({k:"pend", nome:p.nome, n2:norm(p.nome),
+    det:`${p.qtd}× · ${p.acab||""} · ${p.set||""} · ⏳ pendente de sincronizar`, tipo:p.tipo, pags:[]}));
+  syncFaltaSlots();
+  renderProgresso();
+  atualizarBadgeConferir();
+  const box = $("lista-pendentes");
+  $("pend-count").textContent = pendentes.length? `(${pendentes.length})` : "";
+  ["c-baixar","c-copiar","c-limpar","c-fluxo"].forEach(id=>{ $(id).style.display = (!MODO_SERVIDOR && pendentes.length)? "block":"none"; });
+  if(!pendentes.length){ box.innerHTML = HINT_PEND; return; }
+  box.innerHTML = pendentes.map(p=>{
+    if(p.kind==="consegui")
+      return `<div class="pend"><div class="pinfo"><div class="pnome">✓ Consegui: ${esc(p.nome)}</div><div class="pdet">meta do fichário — família ${esc(p.fam||"?")}</div></div><button class="del" data-id="${p.id}" aria-label="Remover pendência">✕</button></div>`;
+    if(p.kind==="remover")
+      return `<div class="pend"><div class="pinfo"><div class="pnome" style="color:#e08585">🗑 Remover: ${esc(p.nome)}${p.codigo?` (${esc(p.codigo)})`:""}</div><div class="pdet">a linha sai da planilha</div></div><button class="del" data-id="${p.id}" aria-label="Remover pendência">✕</button></div>`;
+    if(p.kind==="editar")
+      return `<div class="pend"><div class="pinfo"><div class="pnome">✎ Corrigir: ${esc(p.nome)}${p.codigo?` (${esc(p.codigo)})`:""}</div><div class="pdet">${[p.resumo, p.qtd?`${p.qtd}×`:"", p.tipo, p.estagio, p.obs].filter(Boolean).map(esc).join(" · ")||"sem alterações"}</div></div><button class="del" data-id="${p.id}" aria-label="Remover pendência">✕</button></div>`;
+    return `<div class="pend"><div class="pinfo"><div class="pnome">＋ ${esc(p.nome)}${p.codigo?` (${esc(p.codigo)})`:""}</div><div class="pdet">${p.qtd}× · ${esc(p.acab)} · ${esc(p.set)}${p.obs?` · ${esc(p.obs)}`:""}</div></div><button class="del" data-id="${p.id}" aria-label="Remover pendência">✕</button></div>`;
+  }).join("");
+}
+function atualizarBadgeConferir(){
+  const n = pendentes.length;
+  const b = $("vc-badge");
+  b.style.display = n? "block":"none";
+  b.textContent = n;
+}
+$("lista-pendentes").addEventListener("click", async e=>{
+  const b = e.target.closest(".del"); if(!b) return;
+  const p = pendentes.find(x=>String(x.id)===b.dataset.id);
+  // pendência que nasceu do checklist: apagar aqui também desfaz a marca lá
+  if(p && p.codigo && (p.kind==="editar" || (p.kind==="nova" && p.obs==="via checklist"))){
+    const [code, numRaw] = p.codigo.split(" ");
+    const k = code+"|"+(numRaw||"").split("/")[0];
+    if(ckMarcas.has(k)){
+      if(p.kind==="nova"){
+        const v = ckMarcas.get(k), f = CK_FIN_INV[p.acab];
+        if(f && v.q) delete v.q[f];
+        if(!ckAtiva(v)) ckMarcas.delete(k);
+      }else ckMarcas.delete(k);
+      await store.set("fichario-checklist", Object.fromEntries([...ckMarcas.entries()]));
+      if(!$("vc-checklist").hidden) renderChecklist();
+      renderCkSets();
+    }
+  }
+  pendentes = pendentes.filter(x=>String(x.id)!==b.dataset.id);
+  await store.set("fichario-pendentes", pendentes); rebuildPend();
+});
+async function toggleMeta(el){
+  const nome = el.dataset.falta, fam = el.dataset.fam;
+  const i = pendentes.findIndex(p=>p.kind==="consegui" && p.nome===nome && (p.fam||"")===fam);
+  if(i>=0) pendentes.splice(i,1);
+  else pendentes.push({kind:"consegui", nome, fam, id:novoId()});
+  await store.set("fichario-pendentes", pendentes); rebuildPend();
+  sincronizarAuto();
+}
+listaBox.addEventListener("click", e=>{
+  const el = e.target.closest(".slot.falta");
+  if(el) toggleMeta(el);
+});
+listaBox.addEventListener("keydown", e=>{
+  if(e.key!=="Enter" && e.key!==" ") return;
+  const el = e.target.closest(".slot.falta");
+  if(el){ e.preventDefault(); toggleMeta(el); }
+});
+$("c-salvar").onclick = async ()=>{
+  const g = id=>$(id).value.trim();
+  const nome = g("c-nome");
+  if(!nome){ $("c-nome").focus(); return; }
+  pendentes.push({kind:"nova", id:novoId(), codigo:g("c-codigo"), nome,
+    linha:g("c-linha")||nome, estagio:g("c-estagio"), qtd:+g("c-qtd")||1,
+    set:g("c-set"), acab:g("c-acab"), tipo:g("c-tipo"), obs:g("c-obs")});
+  await store.set("fichario-pendentes", pendentes);
+  ["c-codigo","c-nome","c-linha","c-obs"].forEach(id=>$(id).value="");
+  $("c-qtd").value = 1;
+  $("c-sug").innerHTML = "";
+  rebuildPend();
+  sincronizarAuto();
+  window.scrollTo({top:$("lista-pendentes").offsetTop-90, behavior:"smooth"});
+};
+$("c-baixar").onclick = ()=>{
+  const agora = new Date();
+  const pad = n=>String(n).padStart(2,"0");
+  const stamp = `${agora.getFullYear()}${pad(agora.getMonth()+1)}${pad(agora.getDate())}_${pad(agora.getHours())}${pad(agora.getMinutes())}`;
+  const blob = new Blob([JSON.stringify({geradoEm: agora.toISOString(), itens: pendentes}, null, 1)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `fichario_atualizacoes_${stamp}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  const btn = $("c-baixar");
+  btn.textContent = "✓ Baixado! Agora rode: python3 sincronizar.py";
+  setTimeout(()=>btn.textContent = "⬇️ Baixar arquivo de atualização", 4000);
+};
+let limparArmado = false;
+$("c-limpar").onclick = async ()=>{
+  const btn = $("c-limpar");
+  if(!limparArmado){
+    limparArmado = true;
+    btn.textContent = "Limpar mesmo? (isso zera a fila e as marcas)";
+    setTimeout(()=>{ limparArmado = false; btn.textContent = "✅ Já apliquei no Excel — limpar fila"; }, 3200);
+    return;
+  }
+  limparArmado = false;
+  pendentes = [];
+  ckMarcas.clear();
+  await store.set("fichario-pendentes", pendentes);
+  await store.set("fichario-checklist", {});
+  btn.textContent = "✅ Já apliquei no Excel — limpar fila";
+  rebuildPend();
+  renderCkSets();
+  renderChecklist();
+};
+$("c-copiar").onclick = ()=>{
+  const linhas = ["Atualizações do fichário (vindas do app):"];
+  pendentes.forEach(p=>{
+    if(p.kind==="consegui") linhas.push(`CONSEGUI: ${p.nome} (família ${p.fam||"?"})`);
+    else if(p.kind==="remover") linhas.push(`REMOVER: ${p.codigo||"sem código"} | ${p.nome}`);
+    else if(p.kind==="editar") linhas.push(`EDITAR: ${p.codigo||"sem código"} | ${p.nome}${p.resumo?` | ${p.resumo}`:""}${p.qtd?` | ${p.qtd}x`:""}${p.tipo?` | tipo ${p.tipo}`:""}${p.estagio?` | ${p.estagio}`:""}${p.obs?` | ${p.obs}`:""}`);
+    else linhas.push(`NOVA: ${p.codigo||"sem código"} | ${p.nome} | linha ${p.linha} | ${p.estagio} | ${p.qtd}x | ${p.acab} | ${p.set}${p.tipo?` | ${p.tipo}`:""}${p.obs?` | ${p.obs}`:""}`);
+  });
+  const txt = linhas.join("\n");
+  const btn = $("c-copiar");
+  const okUi = ()=>{ btn.textContent = "✓ Copiado! Cola no chat do fichário"; setTimeout(()=>btn.textContent="📋 Copiar lista pra atualizar a planilha", 2500); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(okUi).catch(()=>{ fallback(); }); }
+  else fallback();
+  function fallback(){
+    const ta=document.createElement("textarea"); ta.value=txt;
+    ta.style.cssText="position:fixed;top:0;left:0;opacity:0";
+    ta.setAttribute("readonly","");
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, txt.length);
+    try{document.execCommand("copy"); okUi();}catch(e){}
+    ta.remove();
+  }
+};
+
+/* ------- conferir: 📖 catalogado — galeria por coleção (planilha + artes oficiais) ------- */
+const VC_ACAB = {H:"Foil", RH:"Reverse Foil", CH:"Foil Cosmos", PR:"Promo", N:"Normal", "?":""};
+const IMGBASE = "https://assets.tcgdex.net/pt/";
+const MODO_SERVIDOR = location.protocol === "http:";
+let planData = PLAN;
+let vcModo = "cat";
+function setCode(t){
+  t = t||"";
+  if(t.includes("MEE")) return "MEE";
+  if(t.startsWith("ME04")) return "CRI";
+  if(t.startsWith("ME02.5")) return "ASC";
+  if(t.startsWith("ME02")) return "PFL";
+  if(t.startsWith("ME01")) return "MEG";
+  if(t.includes("Amigos")) return "JTG";
+  if(t.includes("MEP")||t.includes("Promo")) return "MEP";
+  return null;
+}
+const setIdx = new Map();
+SETS.forEach(s=>{
+  const m = new Map();
+  s.cartas.forEach(c=>{
+    const n = norm(c[1]);
+    m.set(n, c);
+    if(n.startsWith("energia de ")) m.set(n.replace("energia de ","energia "), c);
+  });
+  setIdx.set(s.code, m);
+});
+function cardImg(s, num, q){
+  if(s.img) return `${IMGBASE}${s.img}/${num}/${q||"low"}.webp`;
+  if(s.imgL && !(s.semImg||[]).includes(num))
+    return `https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/${s.code}/${s.code}_${num}_R_PT_SM.png`;
+  return null;
+}
+function catBuild(){
+  const grupos = SETS.map(s=>({s, itens:[]}));
+  const outras = [];
+  const põe = (code, nome, txt, num)=>{
+    const g = grupos.find(x=>x.s.code===code);
+    if(!g){ outras.push({nome, txt: `${txt} · ${code}`}); return; }
+    const carta = num? g.s.cartas.find(c=>c[0]===num) : setIdx.get(code).get(norm(nome));
+    if(carta) g.itens.push({num:carta[0], nome:carta[1], txt});
+    else g.itens.push({num:num||null, nome, txt});
+  };
+  Object.values(planData).forEach(regs=>regs.forEach(([code,txt,nome,qs,num])=>põe(code, nome, txt, num)));
+  const html = grupos.filter(g=>g.itens.length).map(g=>{
+    g.itens.sort((x,y)=>String(x.num||"999").localeCompare(String(y.num||"999")) || x.nome.localeCompare(y.nome));
+    const logo = g.s.img? `<img class="glogo" src="${IMGBASE}${g.s.img}/logo.webp" alt="" onerror="this.remove()">` : "";
+    return `<div class="galgrp">
+      <div class="galhead">${logo}<span class="gtit">${esc(g.s.nome)}</span><span class="galqtd">${g.itens.length} carta${g.itens.length===1?"":"s"}</span></div>
+      <div class="gal">${g.itens.map(i=>{
+        const img = i.num? cardImg(g.s, i.num) : null;
+        if(img) return `<figure class="gcard"><img loading="lazy" src="${img}" alt="${esc(i.nome)}" onerror="this.closest('figure').classList.add('semimg')"><span class="gfall">${esc(i.nome)}</span><figcaption><b>${i.num}</b> · ${esc(i.txt)}</figcaption></figure>`;
+        return `<div class="gcard txt"><span class="gnome">${esc(i.nome)}</span><span class="gtxt">${esc(i.txt)}</span></div>`;
+      }).join("")}</div>
+    </div>`;
+  }).join("") + (outras.length? `<div class="galgrp">
+      <div class="galhead"><span class="gtit">Outras / conferir na planilha</span><span class="galqtd">${outras.length}</span></div>
+      <div class="gal">${outras.map(i=>`<div class="gcard txt"><span class="gnome">${esc(i.nome)}</span><span class="gtxt">${esc(i.txt)}</span></div>`).join("")}</div>
+    </div>` : "");
+  $("vc-lista").innerHTML = html || `<div class="hint">Nada catalogado ainda.</div>`;
+}
+function vcAplicarModo(){
+  $("vc-modo").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.m===vcModo));
+  $("vc-lista").hidden = vcModo!=="cat";
+  $("vc-dica").hidden = vcModo!=="cat";
+  $("vc-sets").hidden = vcModo!=="col";
+  $("vc-checklist").hidden = vcModo!=="col";
+  $("vc-sinc").hidden = vcModo!=="sinc";
+  ckFecharPanel();
+}
+$("vc-modo").querySelectorAll(".chip").forEach(b=>{ b.onclick = ()=>{ vcModo = b.dataset.m; vcAplicarModo(); }; });
+
+/* ------- conferir: 🃏 coleções — ver e editar com − / + (catálogo SETS + planilha PLAN) ------- */
+const CK_RAR = {C:"Comum", U:"Incomum", R:"Rara", RR:"Rara Dupla (ex)", AR:"Ilustração Rara",
+  UR:"Ultra Rara", SAR:"Ilustr. Rara Especial", SEC:"Hiper Rara", SH:"Shiny", SUR:"Shiny Ultra",
+  ACE:"ACE SPEC", BWR:"Rara B&W", PR:"Promo", "?":""};
+const CK_FIN = {N:"Normal", RF:"Reverse Foil", F:"Foil"};
+const CK_FIN_INV = {"Normal":"N", "Reverse Foil":"RF", "Foil":"F"};
+let ckMarcas = new Map(), ckSetAtual = "CRI";
+function ckVariantes(){
+  return ["N","RF","F"];
+}
+// o que a planilha diz, POR coleção — nada de carta "invadindo" set alheio
+const planIdx = new Map(), planQtd = new Map();
+function planAdd(code, nome, txt, qs, num){
+  if(!code) return;
+  let chaves;
+  if(num){
+    chaves = [code+"#"+num];   // com número, a carta é única — nada de misturar Deoxys com Deoxys
+  }else{
+    const n1 = norm(nome), n2 = n1.startsWith("energia ") && !n1.startsWith("energia de ") ? n1.replace("energia ","energia de ") : null;
+    chaves = [code+"|"+n1, n2? code+"|"+n2 : null].filter(Boolean);
+  }
+  chaves.forEach(k=>{
+    planIdx.set(k, planIdx.has(k)? planIdx.get(k)+" + "+txt : txt);
+    const soma = planQtd.get(k) || {};
+    Object.entries(qs||{}).forEach(([f,q])=>{ soma[f] = (soma[f]||0)+q; });
+    planQtd.set(k, soma);
+  });
+}
+function rebuildPlanIdx(){
+  planIdx.clear(); planQtd.clear();
+  Object.values(planData).forEach(regs=>regs.forEach(([code,txt,nome,qs,num])=>planAdd(code, nome, txt, qs, num)));
+}
+rebuildPlanIdx();
+function ckCodigo(s, num){
+  return parseInt(num,10)<=s.oficial && s.code!=="MEP" ? `${s.code} ${num}/${String(s.oficial).padStart(3,"0")}` : `${s.code} ${num}`;
+}
+function ckInfo(k){
+  const [code, num] = k.split("|");
+  const s = SETS.find(x=>x.code===code);
+  return {s, c: s.cartas.find(x=>x[0]===num), cod: ckCodigo(s, num)};
+}
+function ckResumo(v){
+  return Object.entries(v.q||{}).filter(([,n])=>n>0).map(([f,n])=>`${n}× ${CK_FIN[f]}`).join(" + ");
+}
+function ckResumoCurto(v){
+  return Object.entries(v.q||{}).filter(([,n])=>n>0).map(([f,n])=>`${n} ${f}`).join(" · ");
+}
+function ckAtiva(v){ return !!(v && (ckResumo(v) || v.nota)); }
+function ckPlanTxt(code, c){ return planIdx.get(code+"#"+c[0]) ?? planIdx.get(code+"|"+norm(c[1])); }
+function ckDerivarPendencias(){
+  pendentes = pendentes.filter(p=>!(p.kind==="nova" && p.obs==="via checklist") && p.kind!=="editar");
+  ckMarcas.forEach((v,k)=>{
+    if(!ckAtiva(v)) return;
+    const {s, c, cod} = ckInfo(k);
+    pendentes = pendentes.filter(p=>!(p.kind==="remover" && p.codigo===cod));
+    const resumo = ckResumo(v);
+    if(ckPlanTxt(s.code, c)){
+      pendentes.push({kind:"editar", id:novoId(), codigo:cod, nome:c[1], set:s.planilha,
+        resumo: resumo? "agora tenho: "+resumo : "", obs:v.nota||""});
+    }else{
+      Object.entries(v.q||{}).filter(([,n])=>n>0).forEach(([f,n])=>
+        pendentes.push({kind:"nova", id:novoId(), codigo:cod, nome:c[1], linha:c[1],
+          estagio:c[3]==="P"?(c[5]||"Básico"):"Treinador/Energia", qtd:n, set:s.planilha,
+          acab:CK_FIN[f], tipo:c[3]==="P"?(c[4]||""):"", obs:"via checklist"}));
+      if(v.nota) pendentes.push({kind:"editar", id:novoId(), codigo:cod, nome:c[1], set:s.planilha, resumo:"", obs:v.nota});
+    }
+  });
+}
+async function ckAplicar(){
+  ckDerivarPendencias();
+  await store.set("fichario-checklist", Object.fromEntries([...ckMarcas.entries()]));
+  await store.set("fichario-pendentes", pendentes);
+  rebuildPend();
+  renderCkSets();
+  sincronizarAuto();
+}
+function renderCkSets(){
+  $("vc-sets").innerHTML = SETS.map(s=>{
+    const marc = [...ckMarcas.entries()].filter(([k,v])=>k.startsWith(s.code+"|") && ckAtiva(v)).length;
+    return `<button class="chip${s.code===ckSetAtual?" on":""}" data-s="${s.code}" style="--chipc:var(--goldfill)">${s.code}${marc?` · ${marc}`:""}</button>`;
+  }).join("");
+}
+function ckEstadoHTML(k, planTxt){
+  const v = ckMarcas.get(k);
+  if(ckAtiva(v)){
+    const curto = ckResumoCurto(v);
+    return `<span class="temtxt">✓ ${esc(curto||"anotado")}${v.nota?" · ✎":""}</span>`;
+  }
+  if(planTxt) return `<span class="naplan">planilha: ${esc(planTxt)}</span>`;
+  return `<span class="semtxt">—</span>`;
+}
+function renderChecklist(){
+  const s = SETS.find(x=>x.code===ckSetAtual);
+  const total = s.cartas.length, of = s.oficial;
+  let naplan = 0, editadas = 0;
+  const rows = s.cartas.map(c=>{
+    const num = c[0], nome = c[1];
+    const k = s.code+"|"+num;
+    if(ckAtiva(ckMarcas.get(k))) editadas++;
+    const planTxt = ckPlanTxt(s.code, c);
+    if(planTxt) naplan++;
+    const secreta = parseInt(num,10) > of && s.code!=="MEP";
+    const img = cardImg(s, num);
+    return `<div class="crow${ckAtiva(ckMarcas.get(k))?" tem":""}" data-ck="${k}">
+      ${img?`<img class="cimg" loading="lazy" src="${img}" alt="" onerror="this.classList.add('off')">`:`<span class="cimg ph">${esc(num)}</span>`}
+      <div class="vinfo">
+        <div class="vnome">${esc(nome)} <span class="cnum">${num}${secreta?" · secreta":""}</span></div>
+        <div class="vdet"><span class="ck-estado">${ckEstadoHTML(k, planTxt)}</span></div>
+      </div>
+    </div>`;
+  });
+  const logo = s.img? `<img class="glogo" src="${IMGBASE}${s.img}/logo.webp" alt="" onerror="this.remove()">` : "";
+  $("vc-checklist").innerHTML = `
+    <div class="ck-head" style="--tc:${s.code==="CRI"?"var(--master)":"var(--gold)"}">
+      <div class="ck-tit">${logo}<span>${esc(s.nome)}</span> <span class="ck-cod">${esc(s.serie)} · ${s.code}</span></div>
+      <div class="ck-sub">${of} oficiais${total>of?` + ${total-of} secretas`:""} · ${naplan} na planilha${editadas?` · <b style="color:#7fd394">${editadas} com ajuste</b>`:""}</div>
+      <div class="ptrack"><i class="plan" style="width:${(naplan/total*100).toFixed(1)}%"></i></div>
+      <div class="ck-sub">Toque numa carta: o painel mostra quantas você tem de cada acabamento — ajuste com − e + e toque em <b>✓ Confirmar</b>. Nada muda antes disso.</div>
+    </div>` + rows.join("");
+}
+function ckFecharPanel(){ const f = $("vc-checklist") && $("vc-checklist").querySelector(".ckpanel"); if(f) f.remove(); }
+function ckAbrirPanel(row, k){
+  ckFecharPanel();
+  const {s, c, cod} = ckInfo(k);
+  const marca = ckMarcas.get(k);
+  const planQs = planQtd.get(s.code+"#"+c[0]) || planQtd.get(s.code+"|"+norm(c[1])) || {};
+  const base = marca? marca.q : planQs;   // marca local pendente > planilha
+  const qsNorm = o=>{ const r={}; ["N","RF","F"].forEach(f=>{ if(o && o[f]>0) r[f]=o[f]; }); return JSON.stringify(r); };
+  const planTxt = ckPlanTxt(s.code, c);
+  const detalhes = [CK_RAR[c[2]]||c[2], c[3]==="P"?c[4]:(c[3]==="T"?"Treinador":"Energia"), c[5]].filter(Boolean).join(" · ");
+  const painel = document.createElement("div");
+  painel.className = "ckpanel"; painel.dataset.k = k;
+  painel.dataset.pre = qsNorm(base);
+  painel.dataset.prenota = marca? (marca.nota||"") : "";
+  painel.innerHTML =
+    `<div class="ckref">${esc(cod)} · ${esc(detalhes)}</div>` +
+    ckVariantes().map(f=>`
+      <div class="ckstep">
+        <span class="stl">${CK_FIN[f]}</span>
+        <button class="st" data-st="m" data-f="${f}" aria-label="menos ${CK_FIN[f]}">−</button>
+        <b class="stq" data-q="${f}">${base[f]||0}</b>
+        <button class="st" data-st="p" data-f="${f}" aria-label="mais ${CK_FIN[f]}">+</button>
+      </div>`).join("") +
+    (planQs["?"]? `<div class="ckref" style="color:var(--gold)">⚠ mais ${planQs["?"]}× com acabamento a confirmar na planilha — ajuste acima e confirme pra resolver</div>` : "") +
+    `<div class="field" style="margin:10px 0 0"><label>Anotar correção (opcional)</label>
+      <input class="ck-nota" value="${esc(marca? marca.nota||"" : "")}" placeholder="Ex.: o tipo certo é Dragão" autocomplete="off" autocorrect="off" spellcheck="false"></div>` +
+    (planTxt? `<div class="ckref">na planilha hoje: ${esc(planTxt)}</div>
+      <button class="ckremover">🗑 Não tenho essa carta — remover da planilha</button>` : "") +
+    `<div class="vf-acao"><button class="ckfechar">cancelar</button><button class="ckconfirmar">✓ Confirmar</button></div>`;
+  row.after(painel);
+}
+$("vc-checklist").addEventListener("click", e=>{
+  const painel = e.target.closest(".ckpanel");
+  if(painel){
+    const k = painel.dataset.k;
+    const st = e.target.closest(".st");
+    if(st){
+      // edição local — nada é salvo até Confirmar
+      const b = painel.querySelector(`.stq[data-q="${st.dataset.f}"]`);
+      b.textContent = Math.max(0, Math.min(9, (+b.textContent||0) + (st.dataset.st==="p"? 1 : -1)));
+      return;
+    }
+    if(e.target.closest(".ckconfirmar")){
+      const {s, c, cod} = ckInfo(k);
+      const qs = {};
+      painel.querySelectorAll(".stq").forEach(b=>{ const n = +b.textContent||0; if(n>0) qs[b.dataset.q] = n; });
+      const nota = painel.querySelector(".ck-nota").value.trim();
+      const qsNorm = o=>{ const r={}; ["N","RF","F"].forEach(f=>{ if(o && o[f]>0) r[f]=o[f]; }); return JSON.stringify(r); };
+      const nadaMudou = qsNorm(qs)===painel.dataset.pre && nota===painel.dataset.prenota;
+      ckFecharPanel();
+      if(nadaMudou) return;
+      const v = {q: qs, nota};
+      if(ckAtiva(v)) ckMarcas.set(k, v); else ckMarcas.delete(k);
+      const row = $("vc-checklist").querySelector(`.crow[data-ck="${CSS.escape(k)}"]`);
+      row.classList.toggle("tem", ckAtiva(ckMarcas.get(k)));
+      row.querySelector(".ck-estado").innerHTML = ckEstadoHTML(k, ckPlanTxt(s.code, c));
+      ckAplicar();
+      return;
+    }
+    const rem = e.target.closest(".ckremover");
+    if(rem){
+      const {s: sx, c, cod} = ckInfo(k);
+      if(rem.dataset.arm!=="1"){
+        rem.dataset.arm = "1";
+        rem.textContent = "Remover mesmo? (toque de novo pra confirmar)";
+        setTimeout(()=>{ if(rem.isConnected){ rem.dataset.arm=""; rem.textContent = "🗑 Não tenho essa carta — remover da planilha"; } }, 3200);
+        return;
+      }
+      pendentes = pendentes.filter(p=>!(p.kind==="remover" && p.codigo===cod));
+      pendentes.push({kind:"remover", id:novoId(), codigo:cod, nome:c[1], set:sx.planilha});
+      ckMarcas.delete(k);
+      ckFecharPanel();
+      (async ()=>{
+        await store.set("fichario-checklist", Object.fromEntries([...ckMarcas.entries()]));
+        await store.set("fichario-pendentes", pendentes);
+        rebuildPend();
+        renderCkSets();
+        renderChecklist();
+        sincronizarAuto();
+      })();
+      return;
+    }
+    if(e.target.closest(".ckfechar")) ckFecharPanel();
+    return;
+  }
+  const row = e.target.closest(".crow[data-ck]");
+  if(row){
+    const aberto = row.nextElementSibling && row.nextElementSibling.classList.contains("ckpanel") && row.nextElementSibling.dataset.k===row.dataset.ck;
+    if(aberto) ckFecharPanel(); else ckAbrirPanel(row, row.dataset.ck);
+  }
+});
+$("vc-sets").addEventListener("click", e=>{
+  const b = e.target.closest(".chip"); if(!b) return;
+  ckSetAtual = b.dataset.s;
+  ckFecharPanel();
+  renderCkSets(); renderChecklist();
+  window.scrollTo({top:0});
+});
+
+/* ------- sincronização automática (quando servido pelo fichario_servidor.py) ------- */
+function statusServidor(ok, extra){
+  const el = $("c-status");
+  if(!MODO_SERVIDOR){ el.style.display = "none"; return; }
+  el.style.display = "block";
+  el.innerHTML = ok
+    ? `🟢 <b>Sincronização automática ativa</b> — cada mudança vai direto pro Excel.${extra?` <span style="color:var(--muted)">${esc(extra)}</span>`:""}`
+    : `🔴 <b>Servidor offline</b> — suas mudanças ficam guardadas aqui e serão aplicadas quando ele voltar.`;
+}
+function aplicarPlanNovo(plan){
+  planData = plan;
+  rebuildPlanIdx();
+  catBuild();
+  if(!$("vc-checklist").querySelector(".ckpanel")) renderChecklist();
+}
+let sincT = null;
+async function sincronizarAuto(forcar){
+  if(!MODO_SERVIDOR) return;
+  if(!pendentes.length && !forcar) return;
+  try{
+    const r = await fetch("/aplicar", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({itens: pendentes})});
+    const j = await r.json();
+    if(!j.ok) throw new Error(j.erro||"falha");
+    if(j.aplicadas){
+      pendentes = [];
+      ckMarcas.clear();
+      await store.set("fichario-pendentes", pendentes);
+      await store.set("fichario-checklist", {});
+    }
+    aplicarPlanNovo(j.plan);
+    rebuildPend();
+    renderCkSets();
+    statusServidor(true, j.aplicadas? `${j.aplicadas} atualização${j.aplicadas>1?"ões":""} aplicada${j.aplicadas>1?"s":""} agora.` : "");
+  }catch(e){
+    statusServidor(false);
+  }
+}
+
+/* ------- boot ------- */
+buildPaginas();
+DATA.paginas.forEach(p=>io.observe(pageEls.get(p.n)));
+aplicarFiltro(false);
+renderProgresso();
+catBuild();
+renderCkSets();
+renderChecklist();
+vcAplicarModo();
+(async ()=>{
+  pendentes = (await store.get("fichario-pendentes")) || [];
+  rebuildPend();
+  const ck = (await store.get("fichario-checklist")) || {};
+  ckMarcas = new Map(Object.entries(ck).map(([k,v])=>{
+    if(Array.isArray(v)) return [k, {q:Object.fromEntries(v.map(f=>[f,1])), nota:""}];
+    if(v && v.q) return [k, v];
+    return [k, {q:v||{}, nota:""}];
+  }));
+  renderCkSets();
+  renderChecklist();
+  sincronizarAuto(true);
+})();
+</script>
+</body>
+</html>
